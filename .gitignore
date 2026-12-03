@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------
+# Material del instructor: guía, fuentes y herramientas. Nunca se publica
+# (tiene su propio repositorio git dentro de instructor/)
+# ---------------------------------------------------------------
+/instructor/
+/videos/
+
+# ---------------------------------------------------------------
+# Archivos .zip: no se generan ni se versionan (el material se comparte por el repositorio)
+# ---------------------------------------------------------------
+*.zip
+*.ps1
+*.sh
+*.bat
+/dist/
+
+# ---------------------------------------------------------------
+# Entregables
+# ---------------------------------------------------------------
+*.docx
+*.doc
+*.ppt
+*.pptx
+*.png
+
+# ---------------------------------------------------------------
+# Claude y otras herramientas de IA del instructor: solo le sirven al
+# instructor (configuración, memoria, instrucciones). Nunca se publican
+# ---------------------------------------------------------------
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+AGENTS.md
+.opencode/
+opencode.json
+opencode.jsonc
+
+# ---------------------------------------------------------------
+# Python, sistema y editor
+# ---------------------------------------------------------------
+__pycache__/
+*.pyc
+.vscode/
+Thumbs.db
+desktop.ini
+~$*
+
+# >>> DIA2-OCULTO · se quita con instructor/habilitar-dia2.ps1
+/dia1-claude/
+/dia2-agentes/
+# <<< DIA2-OCULTO
