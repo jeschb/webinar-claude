@@ -1,0 +1,36 @@
+Transcripción automática — Reunión de discovery WMS — miércoles 25 de noviembre — Microsoft Teams (documento ficticio)
+Participantes: Laura Ramírez (Manufacturas del Norte), Héctor Garza (Manufacturas del Norte), Rogelio Treviño (TI, Manufacturas del Norte), Carlos Ortiz (Sygno), Ana Velarde (Sygno)
+
+00:00:04 Carlos Ortiz: Buenos días, gracias por el espacio. La idea hoy es aterrizar el RFP y resolver dudas antes de que mandemos preguntas formales.
+00:00:15 Laura Ramírez: Sí, claro. Este, nada más aviso que tengo que salir a las 11 en punto.
+00:00:41 Carlos Ortiz: Perfecto. Héctor, ¿nos platicas cómo es un día normal en el almacén?
+00:00:48 Héctor Garza: Pues mira, llega el material en la mañana, lo recibimos con la remisión del proveedor, lo apuntamos en una libreta y ya en la tarde alguien lo pasa al Excel. Y en la noche, el turno de noche surte a producción y ahí es donde se nos pierde todo porque no apuntan nada, o lo apuntan al día siguiente.
+00:01:30 Ana Velarde: ¿Cuántos almacenes son en total?
+00:01:33 Héctor Garza: Son cuatro, dos en cada planta. Bueno, en Santa Catarina hay un tercero que es de producto no conforme, pero ese casi no se mueve.
+00:01:49 Ana Velarde: ¿Ese tercero entraría en el sistema?
+00:01:52 Héctor Garza: Mmm, no sé, eso lo tendría que ver Laura.
+00:01:58 Laura Ramírez: Yo diría que sí, pero déjenme confirmarlo con calidad.
+00:02:20 Rogelio Treviño: Una cosa importante del lado de TI: nosotros no tenemos servidores propios, todo lo que tenemos está en la nube, en AWS. Y el portal de pedidos lo hizo y lo mantiene un proveedor externo, no nosotros.
+00:02:41 Carlos Ortiz: Entendido. ¿El módulo para clientes, el que se conecta al portal de pedidos, es algo que quieren desde la primera fase?
+00:02:47 Laura Ramírez: En el RFP lo pusimos como deseable, pero la verdad el director de finanzas sí lo quiere. Él es el que aprueba.
+00:03:05 Rogelio Treviño: Ojo, el proveedor del portal cobra aparte cualquier cambio y tarda como seis semanas en responder.
+00:03:22 Carlos Ortiz: Ok, eso es un riesgo para el plazo de abril. Lo anotamos.
+00:03:40 Ana Velarde: ¿Y los operadores de noche usan algún dispositivo hoy?
+00:03:44 Héctor Garza: No, nada. Tenemos unas terminales Zebra viejitas guardadas, como diez, pero no sé si sirven.
+00:03:58 Rogelio Treviño: Son modelo MC3200, ya no tienen soporte del fabricante. Yo no las usaría.
+00:04:15 Carlos Ortiz: Entonces habría que considerar equipo nuevo. ¿Eso entra en el presupuesto de 400 a 500?
+00:04:22 Laura Ramírez: No, el presupuesto que dije es solo del software. El hardware lo compramos nosotros aparte.
+00:04:40 Ana Velarde: Perfecto. ¿Cuántos usuarios usarían el sistema al mismo tiempo?
+00:04:45 Héctor Garza: En el RFP pusimos 35, pero contando supervisores y la gente de compras yo creo que van a ser como 50.
+00:05:02 Laura Ramírez: Pongamos 50 para estar seguros. Yo lo corrijo en las respuestas a preguntas.
+00:05:20 Carlos Ortiz: Muy bien. Acuerdos entonces: nosotros mandamos las preguntas formales antes del 1 de diciembre, y les compartimos un borrador de arquitectura.
+00:05:34 Laura Ramírez: Sí. Y Rogelio les pasa el contacto del proveedor del portal.
+00:05:40 Rogelio Treviño: Se los mando hoy en la tarde.
+00:05:48 Ana Velarde: Una última, ¿hay datos históricos que haya que migrar?
+00:05:53 Héctor Garza: Pues el Excel tiene como tres años de movimientos, pero está bien sucio.
+00:06:01 Laura Ramírez: Eso lo platicamos después, no quiero que se nos vaya el tiempo.
+00:06:05 Rogelio Treviño: Nada más una cosa rápida del lado técnico antes de cerrar. El WMS lo queremos como el portal: en Java con Maven, con las versiones vigentes, front y back completos, todo en AWS y con Terraform. Nada de cambios a mano en la consola.
+00:06:24 Ana Velarde: ¿Ya tienen un pipeline de DevSecOps o lo armamos nosotros?
+00:06:29 Rogelio Treviño: Lo arman ustedes. Queremos análisis del código y de las librerías en cada cambio; con el portal nos salió una librería vulnerable y fue un dolor de cabeza. Y que cumpla OWASP.
+00:06:48 Laura Ramírez: Y que trabajen por sprints. Quiero ver avance del WMS cada dos semanas, no enterarme en abril.
+00:06:58 Carlos Ortiz: Perfecto, lo de la migración lo dejamos pendiente. Muchas gracias a todos.

@@ -1,0 +1,1 @@
+Crea una presentación de 5 diapositivas (presentacion-finalistas.pptx) para la presentación de finalistas: problema, solución, plan, equipo (con marcadores [NOMBRE]) y siguientes pasos.

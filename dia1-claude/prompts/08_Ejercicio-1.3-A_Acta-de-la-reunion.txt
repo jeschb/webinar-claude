@@ -1,0 +1,11 @@
+Esta es la transcripción automática de una reunión de discovery. Conviértela en un acta con:
+
+1. Acuerdos tomados (solo los explícitos).
+2. Tabla de tareas: Tarea | Responsable | Fecha compromiso | Estatus. Usa "Por confirmar" cuando no haya dato.
+3. Contradicciones o cambios respecto al RFP (por ejemplo, cifras que cambiaron durante la reunión).
+4. Riesgos para el plazo del proyecto.
+5. Temas que quedaron pendientes.
+
+No agregues nada que no se haya dicho. Ignora muletillas.
+
+[pega transcripcion-discovery.txt]

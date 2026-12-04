@@ -1,0 +1,6 @@
+Este es el export de los tickets de la mesa de ayuda que Sygno opera para Manufacturas del Norte en noviembre. La meta contractual es 95 % de cumplimiento de SLA.
+
+1. Calcula el cumplimiento de SLA global, por prioridad, por planta, por servicio y por semana.
+2. Dame los 3 hallazgos más importantes, con números.
+3. Haz una gráfica que muestre el cumplimiento por semana contra la meta.
+4. Dime cómo calculaste el cumplimiento (qué columna y qué fórmula usaste).

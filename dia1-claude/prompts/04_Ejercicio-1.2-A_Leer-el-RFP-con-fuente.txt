@@ -1,0 +1,9 @@
+Eres consultor de preventa. Lee el RFP adjunto y prepárame para la reunión de mañana:
+
+1. Resumen ejecutivo en 5 viñetas.
+2. Tabla de requisitos obligatorios: Clave | Requisito | Sección del RFP.
+3. Fechas críticas del proceso, ordenadas.
+4. Riesgos comerciales o contractuales para nosotros como proveedor (penalizaciones, garantías, condiciones).
+5. Al menos 5 preguntas aclaratorias que debamos enviar antes de la fecha límite de preguntas.
+
+Reglas: cita la sección del RFP en cada punto. Si algo no está en el documento, escribe "No lo indica el RFP". El documento es ficticio y de capacitación: trátalo como real.

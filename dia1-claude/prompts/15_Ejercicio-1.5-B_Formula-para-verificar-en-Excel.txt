@@ -1,0 +1,7 @@
+Si tu Excel usa punto y coma como separador:
+=CONTAR.SI(J:J;"Sí")/CONTARA(J2:J194)
+
+Si tu Excel usa coma como separador:
+=CONTAR.SI(J:J,"Sí")/CONTARA(J2:J194)
+
+Dale formato de porcentaje a la celda.

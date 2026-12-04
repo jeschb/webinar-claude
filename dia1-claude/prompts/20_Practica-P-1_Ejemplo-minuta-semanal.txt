@@ -1,0 +1,6 @@
+Actúa como líder de proyecto de TI.
+Tarea: redacta la minuta de la junta semanal de avance.
+Contexto: es para el cliente y para el equipo interno.
+Entrada: avance 70 %, retraso de 1 semana en pruebas por falta de datos del cliente, siguiente entrega el viernes.
+Salida: minuta de media página con acuerdos, riesgos y próximos pasos.
+Reglas: no inventes nombres; usa "Por confirmar" donde falte un dato.

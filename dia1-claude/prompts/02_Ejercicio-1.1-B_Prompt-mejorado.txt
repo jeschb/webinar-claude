@@ -1,0 +1,17 @@
+Actúa como consultor de preventa de una empresa de TI en Monterrey.
+Tarea: con base en las notas de reunión de abajo, redacta un borrador de propuesta para Laura Ramírez, Gerente de Operaciones.
+
+Secciones:
+1. Entendimiento del problema (máximo 80 palabras, con el dato de diferencias de inventario)
+2. Alcance propuesto (lista de funciones)
+3. Supuestos y exclusiones
+4. Preguntas abiertas que debemos resolver antes de cotizar
+5. Cronograma en fases, respetando el plazo que pidió el cliente
+
+Reglas:
+- No inventes precios. Si mencionas presupuesto, usa solo el rango de las notas y aclara quién lo aprueba.
+- Lo que no esté en las notas va en "Preguntas abiertas".
+- Español de México, tono formal, máximo una página.
+
+Notas de reunión:
+[pega notas-reunion.txt]

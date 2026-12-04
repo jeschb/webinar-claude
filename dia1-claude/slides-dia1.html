@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude IA · Día 1</title>
+<meta name="author" content="Ing. Jesús A. Chávez Becerra">
+<meta name="description" content="Material del ciclo de webinars que Formativa S.A.C. organiza para Sygno. Autor e instructor: Ing. Jesús A. Chávez Becerra · https://www.linkedin.com/in/jeschb7/">
+<style>
+:root{
+  --navy:#0f2a47; --navy-2:#173b63; --navy-3:#21507f; --ink:#172230; --muted:#5a6878; --line:#dbe3ec;
+  --paper:#ffffff; --tint:#f2f6fa; --accent:#c0561c; --accent-2:#e07a3a; --accent-soft:#f8c9a6; --accent-bg:#fbeee5;
+  --ok:#17804d; --ok-bg:#e3f4ea; --bad:#b42318; --bad-bg:#fdeceb; --warn:#a15c00; --warn-bg:#fff3dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a1422;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:60px 76px 58px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide::after{content:attr(data-foot);position:absolute;left:76px;bottom:22px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.slide::before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(var(--accent),var(--accent-2))}
+.cover::before,.section::before,.rule::before{display:none}
+.kicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--accent)}
+h1{font-size:62px;line-height:1.04;font-weight:700;color:var(--navy);letter-spacing:-.015em}
+h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--navy);margin-bottom:26px;letter-spacing:-.012em}
+h3{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.2}
+p,li{font-size:22px;line-height:1.42}
+ul{list-style:none}
+.muted{color:var(--muted)}
+strong{color:var(--navy)}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hl{color:var(--accent)}
+/* ---------- portada / secciones ---------- */
+.cover,.section{color:#fff;justify-content:center;background:radial-gradient(1200px 700px at 85% 30%,var(--navy-3) 0%,var(--navy) 55%,#0a1d33 100%)}
+.cover h1,.section h1{color:#fff;max-width:760px}
+.cover .kicker,.section .kicker{color:var(--accent-soft)} .cover .kicker::before,.section .kicker::before{background:var(--accent-soft)}
+.cover .sub,.section .sub{font-size:25px;margin-top:20px;color:#cfdced;max-width:720px;line-height:1.4}
+.cover .meta{position:absolute;left:76px;bottom:58px;font-size:18px;color:#b9cbe0;line-height:1.6;display:flex;gap:28px}
+.cover .meta span{display:flex;align-items:center;gap:8px}
+.slide a{color:inherit;text-decoration:none}
+.cover::after,.section::after{color:#8ea6c2}
+.deco{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:600px;height:600px;opacity:.95;pointer-events:none}
+.section .num{font-size:22px;font-weight:700;letter-spacing:.2em;color:var(--accent-soft);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.section .num b{font-size:96px;line-height:1;color:#fff;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:760px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:17px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#e6eef8}
+.chip .ic{color:var(--accent-soft);width:18px;height:18px}
+/* ---------- layout ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.split{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;flex:1;min-height:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+/* ---------- tarjetas ---------- */
+.card{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative}
+.card p,.card li{font-size:18.5px;line-height:1.4}
+.icard{display:flex;flex-direction:column;gap:12px}
+.bubble{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent)}
+.bubble .ic{width:30px;height:30px}
+.card .bubble{flex:none}
+.bubble.navy{background:var(--navy);color:#fff}
+.bubble.ok{background:var(--ok-bg);color:var(--ok)} .bubble.bad{background:var(--bad-bg);color:var(--bad)}
+.card.dark{background:linear-gradient(160deg,var(--navy-2),var(--navy));border-color:var(--navy);color:#e8f0f8}
+.card.dark h3,.card.dark strong{color:#fff} .card.dark .bubble{background:rgba(255,255,255,.12);color:var(--accent-soft)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)} .tag.bad{background:var(--bad-bg);color:var(--bad)} .tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag .ic{width:15px;height:15px;stroke-width:2.6}
+.list li{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;font-size:19px;line-height:1.38}
+.list li .ic{width:22px;height:22px;margin-top:2px;color:var(--accent)}
+.list.ok li .ic{color:var(--ok)} .list.bad li .ic{color:var(--bad)}
+/* ---------- números ---------- */
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi .v{font-size:58px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:28px;font-weight:700}
+.kpi .l{font-size:17px;color:var(--muted);line-height:1.35}
+.kpi .bubble{margin-bottom:10px}
+/* ---------- tablas ---------- */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:18.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:12px 16px;font-size:16px;letter-spacing:.02em}
+td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:middle;line-height:1.32}
+tr:nth-child(even) td{background:var(--tint)}
+td .ic{width:20px;height:20px;vertical-align:-4px;margin-right:8px;color:var(--accent)}
+/* ---------- regla ---------- */
+.rule{justify-content:center;background:linear-gradient(120deg,var(--accent-bg) 0%,#fff 70%)}
+.rule .mark{font-size:200px;line-height:.6;color:var(--accent);opacity:.25;font-family:Georgia,serif;height:90px}
+.rule blockquote{font-size:52px;line-height:1.16;font-weight:700;color:var(--navy);max-width:1060px;letter-spacing:-.01em}
+.rule .who{margin-top:30px;font-size:19px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.rule .who .ic{color:var(--accent)}
+/* ---------- demo ---------- */
+.demo-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:7px 14px;border-radius:999px;letter-spacing:.05em}
+.badge .ic{width:16px;height:16px;fill:#fff;stroke:none}
+.time{display:inline-flex;align-items:center;gap:6px;font-size:17px;color:var(--muted);font-weight:600}
+.time .ic{width:18px;height:18px}
+.demo h2{margin-bottom:20px}
+.label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.file{display:inline-flex;align-items:center;gap:8px;font-family:"Cascadia Mono",Consolas,monospace;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;color:var(--navy)}
+.file .ic{width:17px;height:17px;color:var(--accent)}
+.takeaway{margin-top:auto;display:flex;align-items:center;gap:16px;background:var(--navy);color:#fff;border-radius:14px;padding:15px 22px;font-size:20.5px;font-weight:600}
+.takeaway .ic{width:26px;height:26px;color:var(--accent-soft)}
+.takeaway span{color:var(--accent-soft);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.14em}
+/* ---------- maquetas ---------- */
+.win{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(15,42,71,.35),0 2px 6px rgba(15,42,71,.06);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.win .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f5f8fb;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#d5dde6;display:block}
+.win .bar b{margin-left:8px;font-weight:600;color:var(--ink)}
+.win .body{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:15.5px;line-height:1.42}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--tint);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ai b{color:var(--navy)} .msg .who{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.msg.bad{border-color:#f2b8b5;background:var(--bad-bg)} .msg.good{border-color:#a8dcbf;background:var(--ok-bg)}
+.cite{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-bg);border-radius:6px;padding:1px 6px;margin-left:4px}
+.sheet{width:100%;border-collapse:collapse;font-size:14px;border:none;border-radius:0}
+.sheet th{background:#1d6f42;color:#fff;font-size:13px;padding:7px 9px;font-weight:600}
+.sheet td{border:1px solid #e3e8ee;padding:6px 9px;font-size:13.5px;background:#fff!important}
+.sheet td.rh{background:#f3f5f7!important;color:#8a96a3;text-align:center;width:28px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pill.p1{background:var(--bad-bg);color:var(--bad)} .pill.p2{background:var(--warn-bg);color:var(--warn)} .pill.p3{background:#e6eef8;color:var(--navy-3)} .pill.p4{background:#eef1f4;color:#5a6878}
+.doc{padding:22px 26px;font-size:14px;line-height:1.5;color:#2a3440}
+.doc .t{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.doc .h{font-size:15px;font-weight:700;color:var(--navy-3);margin:10px 0 4px}
+.doc .ln{height:8px;border-radius:4px;background:#e4eaf0;margin:7px 0}
+.mail .hd{font-size:14px;color:var(--muted);line-height:1.6;border-bottom:1px solid var(--line);padding-bottom:10px}
+.mail .hd b{color:var(--ink)} .mail .subj{font-size:17px;font-weight:700;color:var(--bad);margin-top:4px}
+.mail .tx{font-size:15.5px;line-height:1.5;margin-top:10px}
+.mark-y{background:#fff1b8;border-radius:3px;padding:0 3px}
+/* ---------- flujo ---------- */
+.flow{display:flex;align-items:stretch;margin-top:4px}
+.flow .step{flex:1;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.flow .arrow{width:40px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.flow .arrow .ic{width:26px;height:26px;stroke-width:2.6}
+.flow .step .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.flow .step p{font-size:17.5px;line-height:1.38}
+.flow .tag{font-size:12.5px;letter-spacing:.04em;padding:4px 9px}
+.flow .step.human{background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#e8f0f8;border-color:var(--navy)}
+.flow .step.human h3{color:#fff} .flow .step.human .n{color:var(--accent-soft)} .flow .step.human .bubble{background:rgba(255,255,255,.12);color:var(--accent-soft)}
+.code{font-family:"Cascadia Mono",Consolas,monospace;background:#0d2036;color:#e6eef7;border-radius:14px;padding:22px 26px;font-size:19px;line-height:1.65;white-space:pre-wrap}
+.code b{color:var(--accent-soft)}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s;z-index:5}
+#count{position:fixed;right:16px;bottom:10px;color:#8aa0b8;font-size:13px;z-index:5;font-variant-numeric:tabular-nums}
+#help{position:fixed;right:16px;top:12px;color:#8aa0b8;font-size:12px;z-index:5;opacity:.7}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;animation:none}
+  #bar,#count,#help{display:none!important}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3h4v2a2 2 0 1 0 4 0V3h3v7h-2a2 2 0 1 0 0 4h2v7h-7v-2a2 2 0 1 0-4 0v2H3v-7h2a2 2 0 1 0 0-4H3V3z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-4.6-2.2L3 15.5a1.6 1.6 0 0 1 2.4-2l2.6 2.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"/><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11l-3 3-1.5-1.5a1.4 1.4 0 0 1 0-2L14 7l2 1 3-1 3 5-3 3"/><path d="M2 12l3-5 3 1 2-1"/><path d="M5 12l4 4a1.4 1.4 0 0 0 2-2"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V21H6z"/><path d="M6 17h12"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.4.4 1.3 1.6 2.4 2.5 2.4z"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 2v20M12 7h5M12 11h5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+</svg>
+<div id="stage">
+<section class="slide cover">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="kicker">Ciclo de webinars para Sygno · Día 1 de 2</div>
+  <h1>Claude IA para el trabajo diario</h1>
+  <p class="sub">De una idea a un documento: una semana de preventa en 80 minutos.</p>
+  <div class="chips">
+    <span class="chip"><svg class="ic"><use href="#i-chat"/></svg>Chats</span>
+    <span class="chip"><svg class="ic"><use href="#i-clip"/></svg>Archivos</span>
+    <span class="chip"><svg class="ic"><use href="#i-folder"/></svg>Proyectos</span>
+    <span class="chip"><svg class="ic"><use href="#i-table"/></svg>Excel y Word reales</span>
+  </div>
+  <div class="meta"><span><svg class="ic"><use href="#i-user"/></svg><a href="https://www.linkedin.com/in/jeschb7/">Ing. Jesús A. Chávez Becerra</a>&nbsp;· instructor</span><span><svg class="ic"><use href="#i-building"/></svg>Organiza: Formativa S.A.C.</span><span><svg class="ic"><use href="#i-clock"/></svg>2 horas · en vivo</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Agenda</div>
+  <h2>Dos horas, cuatro bloques</h2>
+  <svg viewBox="0 0 1128 300" width="1128" height="300" role="img" aria-label="Agenda: B1 15 minutos, B2 15 minutos, B3 80 minutos dividido en bloque A y B de 40, B4 10 minutos">
+    <title>Agenda del Día 1</title>
+    <g font-size="15" fill="#5a6878"><text x="0" y="22">0 min</text><text x="141" y="22">15</text><text x="282" y="22">30</text><text x="658" y="22">70</text><text x="1034" y="22">110</text><text x="1088" y="22">120</text></g>
+    <rect x="0" y="36" width="139" height="92" rx="10" fill="#21507f"/>
+    <rect x="141" y="36" width="139" height="92" rx="10" fill="#173b63"/>
+    <rect x="282" y="36" width="374" height="92" rx="10" fill="var(--accent)"/>
+    <rect x="658" y="36" width="374" height="92" rx="10" fill="var(--accent-2)"/>
+    <rect x="1034" y="36" width="94" height="92" rx="10" fill="#0f2a47"/>
+    <g fill="#fff" font-weight="700" font-size="26"><text x="20" y="92">B1</text><text x="161" y="92">B2</text><text x="302" y="80">B3 · Bloque A</text><text x="678" y="80">B3 · Bloque B</text><text x="1052" y="92">B4</text></g>
+    <g fill="#fff" font-size="16"><text x="302" y="108">Pedir y leer · 3 demos</text><text x="678" y="108">Producir · 3 demos + práctica</text></g>
+    <g font-size="17" fill="#172230">
+      <text x="0" y="168" font-weight="700">IA generativa</text><text x="0" y="192" font-size="15">sin complicaciones</text>
+      <text x="141" y="168" font-weight="700">Primeros pasos</text><text x="141" y="192" font-size="15">con Claude</text>
+      <text x="282" y="168" font-weight="700">Demostración: de una idea a un documento</text><text x="282" y="192">prompt · RFP · transcripción · Excel · Word · informe · proyecto</text>
+      <text x="1034" y="168" font-weight="700">Cierre</text><text x="1034" y="192">y preguntas</text>
+    </g>
+    <line x1="282" y1="230" x2="1032" y2="230" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 5"/>
+    <text x="657" y="262" text-anchor="middle" font-size="18" fill="#0f2a47" font-weight="700">80 minutos de demostración en vivo</text>
+  </svg>
+</section>
+
+<section class="slide section">
+  <svg viewBox="0 0 520 520" class="deco" style="width:540px;height:540px;right:10px" aria-hidden="true">
+    <circle cx="260" cy="260" r="190" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="6 8"/>
+    <circle cx="260" cy="260" r="120" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
+    <circle cx="260" cy="260" r="92" fill="var(--accent)"/>
+    <g fill="rgba(255,255,255,.08)" stroke="var(--accent-soft)" stroke-width="2">
+      <circle cx="260" cy="70" r="44"/><circle cx="424" cy="165" r="44"/><circle cx="424" cy="355" r="44"/><circle cx="260" cy="450" r="44"/><circle cx="96" cy="355" r="44"/><circle cx="96" cy="165" r="44"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg x="212" y="212" width="96" height="96"><use href="#i-chef"/></svg></g>
+    <g fill="none" stroke="var(--accent-soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg x="240" y="50" width="40" height="40"><use href="#i-receipt"/></svg><svg x="404" y="145" width="40" height="40"><use href="#i-utensils"/></svg><svg x="404" y="335" width="40" height="40"><use href="#i-flame"/></svg><svg x="240" y="430" width="40" height="40"><use href="#i-notebook"/></svg><svg x="76" y="335" width="40" height="40"><use href="#i-book"/></svg><svg x="76" y="145" width="40" height="40"><use href="#i-help"/></svg>
+    </g>
+  </svg>
+  <div class="kicker">Antes de empezar</div>
+  <h1 style="max-width:660px">¿Y si la IA fuera una cocina de restaurante?</h1>
+  <p class="sub" style="max-width:620px">Un chef, una comanda, una mesa de trabajo y una despensa. Con eso se entiende casi todo.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">La analogía</div>
+  <h2>Las piezas de la cocina</h2>
+  <div class="grid g4" style="gap:16px">
+    <div class="card icard" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-utensils"/></svg></div><h3>La gastronomía</h3><p class="hl" style="font-weight:700;font-size:17px">= Inteligencia artificial</p><p class="muted" style="font-size:15.5px">El campo completo</p></div>
+    <div class="card icard dark" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-chef"/></svg></div><h3>El chef</h3><p style="font-weight:700;font-size:17px;color:var(--accent-soft)">= El modelo (LLM): Claude</p><p style="font-size:15.5px;color:#cfdced">Talentoso, pero sin despensa ni memoria</p></div>
+    <div class="card icard" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-receipt"/></svg></div><h3>La comanda</h3><p class="hl" style="font-weight:700;font-size:17px">= El prompt</p><p class="muted" style="font-size:15.5px">Lo que pides y cómo lo pides</p></div>
+    <div class="card icard" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-layers"/></svg></div><h3>La mesa de trabajo</h3><p class="hl" style="font-weight:700;font-size:17px">= El contexto</p><p class="muted" style="font-size:15.5px">Lo que tiene a la vista. Espacio limitado</p></div>
+    <div class="card icard" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-book"/></svg></div><h3>La biblioteca</h3><p class="hl" style="font-weight:700;font-size:17px">= Tus archivos</p><p class="muted" style="font-size:15.5px">Consulta antes de cocinar</p></div>
+    <div class="card icard" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-notebook"/></svg></div><h3>La libreta</h3><p class="hl" style="font-weight:700;font-size:17px">= Memoria y proyectos</p><p class="muted" style="font-size:15.5px">Preferencias de cada cliente</p></div>
+    <div class="card icard" style="padding:16px 18px;gap:8px"><div class="bubble"><svg class="ic"><use href="#i-flame"/></svg></div><h3>Horno y teléfono</h3><p class="hl" style="font-weight:700;font-size:17px">= Herramientas</p><p class="muted" style="font-size:15.5px">Crear un Excel, buscar en la web</p></div>
+    <div class="card icard" style="padding:16px 18px;gap:8px;border-color:#f2b8b5;background:var(--bad-bg)"><div class="bubble bad"><svg class="ic"><use href="#i-alert"/></svg></div><h3>El ingrediente inventado</h3><p style="font-weight:700;font-size:17px;color:var(--bad)">= Alucinación</p><p class="muted" style="font-size:15.5px">Lo inventa con toda seguridad</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Adivina la pieza</div>
+  <h2>La cena del viernes para 10 personas</h2>
+  <div class="flow">
+    <div class="step" style="padding:16px"><div class="n">Paso 1</div><h3>El chef, solo</h3><p style="font-size:15.5px">Propone un menú genérico. No sabe que hay un vegetariano.</p><span class="tag warn" style="margin-top:auto"><svg class="ic"><use href="#i-help"/></svg>¿Qué pieza?</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 2</div><h3>Pedido claro</h3><p style="font-size:15.5px">"10 personas, 1 vegetariano, cena mexicana, presupuesto fijo."</p><span class="tag warn" style="margin-top:auto"><svg class="ic"><use href="#i-help"/></svg>¿Qué pieza?</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 3</div><h3>La despensa</h3><p style="font-size:15.5px">Le muestras lo que ya hay en el refrigerador.</p><span class="tag warn" style="margin-top:auto"><svg class="ic"><use href="#i-help"/></svg>¿Qué pieza?</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 4</div><h3>Lo que recuerda</h3><p style="font-size:15.5px">Sabe que Laura no come mariscos, sin que se lo repitas.</p><span class="tag warn" style="margin-top:auto"><svg class="ic"><use href="#i-help"/></svg>¿Qué pieza?</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 5</div><h3>Manos a la obra</h3><p style="font-size:15.5px">Arma la lista del súper en Excel y cotiza con el proveedor.</p><span class="tag warn" style="margin-top:auto"><svg class="ic"><use href="#i-help"/></svg>¿Qué pieza?</span></div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-chat"/></svg><span>Chat</span>¿Qué pieza de la cocina entra en cada paso?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Respuesta</div>
+  <h2>La cena del viernes para 10 personas</h2>
+  <div class="flow">
+    <div class="step" style="padding:16px"><div class="n">Paso 1</div><h3>El chef, solo</h3><p style="font-size:15.5px">Menú genérico. Riesgo de inventar.</p><span class="tag bad" style="margin-top:auto"><svg class="ic"><use href="#i-chef"/></svg>Solo el modelo</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 2</div><h3>Pedido claro</h3><p style="font-size:15.5px">Sabe qué cocinar y para quién.</p><span class="tag ok" style="margin-top:auto"><svg class="ic"><use href="#i-receipt"/></svg>Prompt</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 3</div><h3>La despensa</h3><p style="font-size:15.5px">Cocina con lo que hay, no con lo que imagina.</p><span class="tag ok" style="margin-top:auto"><svg class="ic"><use href="#i-clip"/></svg>Contexto y archivos</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="n">Paso 4</div><h3>Lo que recuerda</h3><p style="font-size:15.5px">No hay que repetirle todo cada vez.</p><span class="tag ok" style="margin-top:auto"><svg class="ic"><use href="#i-notebook"/></svg>Memoria y proyectos</span></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step human" style="padding:16px"><div class="n">Paso 5</div><h3>Manos a la obra</h3><p style="font-size:15.5px">Ya no solo responde: produce y actúa.</p><span class="tag ok" style="margin-top:auto"><svg class="ic"><use href="#i-flame"/></svg>Herramientas</span></div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-chef"/></svg><span>Clave</span>El chef es el mismo en los 5 pasos.</div>
+</section>
+
+<section class="slide rule">
+  <div class="mark">“</div>
+  <blockquote>El chef es el mismo; lo que cambia es <span class="hl">todo lo que lo rodea</span>.</blockquote>
+  <div class="who"><svg class="ic"><use href="#i-receipt"/></svg>Hoy: buenas comandas y una buena mesa &nbsp;·&nbsp; <svg class="ic"><use href="#i-chef"/></svg>Día 2: diseñar la cocina completa</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">El caso de hoy</div>
+  <h2>Una semana de preventa con Manufacturas del Norte</h2>
+  <svg viewBox="0 0 1128 120" width="1128" height="120" aria-hidden="true">
+    <line x1="60" y1="60" x2="1068" y2="60" stroke="#dbe3ec" stroke-width="4"/>
+    <line x1="60" y1="60" x2="1068" y2="60" stroke="var(--accent)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <g fill="#fff" stroke="var(--accent)" stroke-width="4"><circle cx="60" cy="60" r="40"/><circle cx="312" cy="60" r="40"/><circle cx="564" cy="60" r="40"/><circle cx="816" cy="60" r="40"/><circle cx="1068" cy="60" r="40"/></g>
+    <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg x="40" y="40" width="40" height="40"><use href="#i-edit"/></svg><svg x="292" y="40" width="40" height="40"><use href="#i-doc"/></svg><svg x="544" y="40" width="40" height="40"><use href="#i-users"/></svg><svg x="796" y="40" width="40" height="40"><use href="#i-table"/></svg><svg x="1048" y="40" width="40" height="40"><use href="#i-chart"/></svg></g>
+  </svg>
+  <div class="grid g5" style="margin-top:14px;text-align:center">
+    <div><div class="label">Lunes</div><h3>Notas de llamada</h3><p class="muted" style="font-size:17px">Quieren un WMS (sistema de almacenes) para 2 plantas</p></div>
+    <div><div class="label">Martes</div><h3>Llega el RFP</h3><p class="muted" style="font-size:17px">Fechas, penalizaciones y requisitos</p></div>
+    <div><div class="label">Miércoles</div><h3>Discovery</h3><p class="muted" style="font-size:17px">Transcripción de Teams con contradicciones</p></div>
+    <div><div class="label">Jueves</div><h3>Matriz y propuesta</h3><p class="muted" style="font-size:17px">Excel y Word listos para revisar</p></div>
+    <div><div class="label">Viernes</div><h3>Informe de SLA</h3><p class="muted" style="font-size:17px">El soporte que ya damos no llegó a la meta</p></div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-building"/></svg>Empresa, personas y cifras ficticias. Las situaciones, no: son las de cualquier semana de consultoría.</div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B1</b>15 MIN</div>
+  <h1>IA generativa sin complicaciones</h1>
+  <p class="sub">Qué es, en qué se diferencia de lo que ya usamos y cuándo no conviene.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">La diferencia</div>
+  <h2>Un buscador encuentra. Claude genera.</h2>
+  <div class="grid g2" style="flex:1;min-height:0">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Buscador</b></div>
+      <div class="body">
+        <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px"><svg class="ic" style="color:var(--muted)"><use href="#i-search"/></svg>propuesta sistema de almacenes</div>
+        <div><div style="color:#1a56b3;font-size:16px">Qué es un WMS y cómo elegirlo — blog</div><div class="doc" style="padding:0"><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div></div></div>
+        <div><div style="color:#1a56b3;font-size:16px">10 plantillas de propuesta comercial</div><div class="doc" style="padding:0"><div class="ln" style="width:88%"></div><div class="ln" style="width:60%"></div></div></div>
+        <div><div style="color:#1a56b3;font-size:16px">Proveedores de WMS en México 2026</div><div class="doc" style="padding:0"><div class="ln" style="width:80%"></div></div></div>
+        <p class="muted" style="font-size:16px;margin-top:auto"><strong>Devuelve enlaces.</strong> Tú lees, eliges y redactas.</p>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Claude</b></div>
+      <div class="body">
+        <div class="msg me">Con estas notas de la llamada, redacta el borrador de propuesta para Laura…</div>
+        <div class="msg ai"><span class="who">Claude</span><b>1. Entendimiento del problema.</b> Manufacturas del Norte controla su inventario en Excel con diferencias de 6–8 %…<br><b>4. Preguntas abiertas.</b> ¿Se incluye el módulo de clientes del portal de pedidos?</div>
+        <p class="muted" style="font-size:16px;margin-top:auto"><strong>Genera algo nuevo</strong> con lo que le das. Por eso <strong>se revisa</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Criterio</div>
+  <h2>Cuándo sí y cuándo no</h2>
+  <div class="grid g2">
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="bubble ok"><svg class="ic"><use href="#i-check"/></svg></div><h3 style="margin:0">Úsalo para</h3></div>
+      <ul class="list ok">
+        <li><svg class="ic"><use href="#i-edit"/></svg><span>Primer borrador de propuesta o correo</span></li>
+        <li><svg class="ic"><use href="#i-doc"/></svg><span>Leer un documento largo antes de una reunión</span></li>
+        <li><svg class="ic"><use href="#i-list"/></svg><span>Ordenar notas y transcripciones</span></li>
+        <li><svg class="ic"><use href="#i-chart"/></svg><span>Convertir datos en un informe</span></li>
+        <li><svg class="ic"><use href="#i-calendar"/></svg><span>Preparar preguntas y agendas</span></li></ul></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="bubble bad"><svg class="ic"><use href="#i-x"/></svg></div><h3 style="margin:0">No lo uses para</h3></div>
+      <ul class="list bad">
+        <li><svg class="ic"><use href="#i-target"/></svg><span>Decidir sin revisar</span></li>
+        <li><svg class="ic"><use href="#i-lock"/></svg><span>Datos confidenciales en cuentas no autorizadas</span></li>
+        <li><svg class="ic"><use href="#i-shield"/></svg><span>Opinión legal o financiera definitiva</span></li>
+        <li><svg class="ic"><use href="#i-mail"/></svg><span>Enviar al cliente sin leerlo</span></li></ul></div>
+  </div>
+</section>
+
+<section class="slide rule">
+  <div class="mark">“</div>
+  <blockquote>Si sale de la empresa, se revisa. Si sirve para decidir, <span class="hl">se verifica la fuente</span>.</blockquote>
+  <div class="who"><svg class="ic"><use href="#i-shield"/></svg>Regla del día</div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B2</b>15 MIN</div>
+  <h1>Primeros pasos con Claude</h1>
+  <p class="sub">La pantalla, los modelos, las funciones clave y cómo pedir bien.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">La interfaz</div>
+  <h2>Chat, archivos y proyectos</h2>
+  <div class="grid g3">
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-chat"/></svg></div><h3>Chat</h3><p>Una conversación con historial. Se <strong>itera</strong>: "ajusta esto" en lugar de empezar de cero.</p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-clip"/></svg></div><h3>Archivos</h3><p>Lee PDF, Word, Excel y CSV. También <strong>crea</strong> Excel, Word y PowerPoint que se descargan.</p></div>
+    <div class="card icard dark"><div class="bubble"><svg class="ic"><use href="#i-folder"/></svg></div><h3>Proyectos</h3><p>Una carpeta con instrucciones y documentos. Cada chat nuevo <strong>ya conoce al cliente</strong>.</p></div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-folder"/></svg>Un chat es una conversación. Un proyecto es la memoria del equipo para un cliente.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">La interfaz</div>
+  <h2>La pantalla de Claude, en cinco puntos</h2>
+  <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:28px;flex:1;min-height:0">
+    <div class="win" style="height:430px">
+      <div class="bar"><i></i><i></i><i></i><b>claude.ai/new</b></div>
+      <div style="display:flex;flex:1;min-height:0">
+        <div style="width:190px;background:#f5f8fb;border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;color:var(--ink)">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:8px;padding:7px 10px;font-weight:600"><svg class="ic" style="width:15px;height:15px"><use href="#i-edit"/></svg>Nuevo chat<span class="n1" style="margin-left:auto;background:var(--accent);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">1</span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:4px 10px"><svg class="ic" style="width:15px;height:15px;color:var(--muted)"><use href="#i-chat"/></svg>Chats</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:4px 10px"><svg class="ic" style="width:15px;height:15px;color:var(--muted)"><use href="#i-folder"/></svg>Proyectos<span style="margin-left:auto;background:var(--accent);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">2</span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:4px 10px"><svg class="ic" style="width:15px;height:15px;color:var(--muted)"><use href="#i-window"/></svg>Artefactos<span style="margin-left:auto;background:var(--accent);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span></div>
+          <div style="margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);padding:0 10px">RECIENTES</div>
+          <div style="height:8px;border-radius:4px;background:#e4eaf0;margin:2px 10px"></div>
+          <div style="height:8px;border-radius:4px;background:#e4eaf0;margin:2px 10px;width:70%"></div>
+          <div style="height:8px;border-radius:4px;background:#e4eaf0;margin:2px 10px;width:80%"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;gap:22px">
+          <div style="font-size:26px;font-weight:600;color:var(--navy)">¿En qué te ayudo hoy?</div>
+          <div style="width:92%;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 10px;box-shadow:0 6px 18px -10px rgba(15,42,71,.35)">
+            <div style="font-size:15px;color:#8a96a3;margin-bottom:16px">Escribe tu instrucción…</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13.5px">
+              <span style="width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--navy)">+</span>
+              <span style="background:var(--accent);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">4</span>
+              <span style="margin-left:auto;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--navy);font-weight:600">Sonnet 5.5 · Esfuerzo medio ▾</span>
+              <span style="background:var(--accent);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">5</span>
+              <span style="width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">↑</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="list" style="align-self:center">
+      <li><b class="hl" style="min-width:22px">1</b><span><strong>Nuevo chat.</strong> Una conversación desde cero.</span></li>
+      <li><b class="hl" style="min-width:22px">2</b><span><strong>Proyectos.</strong> Carpetas con instrucciones y archivos de un cliente o tema.</span></li>
+      <li><b class="hl" style="min-width:22px">3</b><span><strong>Artefactos.</strong> Los documentos y páginas que Claude crea.</span></li>
+      <li><b class="hl" style="min-width:22px">4</b><span><strong>El "+".</strong> Adjuntar archivos y activar herramientas.</span></li>
+      <li><b class="hl" style="min-width:22px">5</b><span><strong>Modelo y esfuerzo.</strong> Qué chef cocina y cuánto piensa.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Los modelos</div>
+  <h2>Un restaurante, cuatro chefs</h2>
+  <svg viewBox="0 0 1128 44" width="1128" height="44" aria-hidden="true">
+    <defs><marker id="pm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+    <line x1="150" y1="22" x2="978" y2="22" stroke="var(--accent)" stroke-width="3" marker-start="url(#pm)" marker-end="url(#pm)"/>
+    <text x="0" y="28" font-size="17" font-weight="700" fill="#0f2a47">Más capacidad</text>
+    <text x="1128" y="28" font-size="17" font-weight="700" fill="#0f2a47" text-anchor="end">Más rapidez</text>
+  </svg>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card icard dark"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><h3 style="font-size:28px">Fable</h3><p style="font-size:16.5px;color:#cfdced">El más capaz. Para lo más difícil: análisis largos y decisiones complejas.</p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-target"/></svg></div><h3 style="font-size:28px">Opus</h3><p style="font-size:16.5px">Trabajo profundo: propuestas, documentos extensos, revisar con lupa.</p></div>
+    <div class="card icard" style="border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)"><div class="bubble"><svg class="ic"><use href="#i-chat"/></svg></div><h3 style="font-size:28px">Sonnet</h3><p style="font-size:16.5px">El del día a día: correos, resúmenes, tablas. <strong class="hl">Para empezar.</strong></p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-bolt"/></svg></div><h3 style="font-size:28px">Haiku</h3><p style="font-size:16.5px">El más rápido: tareas simples y repetitivas, respuestas cortas.</p></div>
+  </div>
+  <p class="muted" style="font-size:15px;margin-top:14px">Versiones de hoy: Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5. Los modelos disponibles dependen de tu plan.</p>
+  <div class="takeaway"><svg class="ic"><use href="#i-chef"/></svg><span>Regla</span>Empieza con Sonnet. Sube si la tarea es difícil; baja si es simple y repetitiva.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">El esfuerzo</div>
+  <h2>Cuánto piensa antes de responder</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:center">
+    <svg viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Perilla de esfuerzo de bajo a máximo">
+      <g fill="none" stroke-width="34">
+        <path d="M60 250 A180 180 0 0 1 107 129" stroke="#dbe3ec"/>
+        <path d="M113 122 A180 180 0 0 1 236 70" stroke="var(--accent-soft)"/>
+        <path d="M244 70 A180 180 0 0 1 367 122" stroke="var(--accent-2)"/>
+        <path d="M373 129 A180 180 0 0 1 420 250" stroke="var(--accent)"/>
+      </g>
+      <g font-size="17" font-weight="700" fill="#0f2a47" text-anchor="middle">
+        <text x="40" y="160">Bajo</text><text x="150" y="44">Medio</text><text x="335" y="44">Alto</text><text x="448" y="160">Máximo</text>
+      </g>
+      <line x1="240" y1="250" x2="170" y2="120" stroke="#0f2a47" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="240" cy="250" r="18" fill="#0f2a47"/>
+      <text x="240" y="296" font-size="16" fill="#5a6878" text-anchor="middle">Se cambia en el nombre del modelo, junto a "enviar"</text>
+    </svg>
+    <div class="stack">
+      <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-bolt"/></svg></div><p><strong>Bajo o medio:</strong> "Corrige la ortografía de este correo." Rápido y suficiente.</p></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-gauge"/></svg></div><p><strong>Alto o máximo:</strong> "Compara tres propuestas y recomiéndame una." Más análisis, mejor resultado.</p></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-clock"/></svg></div><p><strong>El costo:</strong> más esfuerzo tarda más y consume más del uso de tu plan.</p></div>
+    </div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-chef"/></svg><span>Cocina</span>Es el tiempo que le das al chef antes de servir.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Artefactos</div>
+  <h2>El resultado se abre a un lado del chat</h2>
+  <div class="win" style="height:330px">
+    <div class="bar"><i></i><i></i><i></i><b>claude.ai</b></div>
+    <div style="display:grid;grid-template-columns:.9fr 1.1fr;flex:1;min-height:0">
+      <div class="body" style="border-right:1px solid var(--line)">
+        <div class="msg me">Hazme una tabla comparativa de los 3 proveedores con precio, plazo y soporte.</div>
+        <div class="msg ai"><span class="who">Claude</span>Listo. La abrí a un lado: puedes pedirme cambios o compartirla. →</div>
+      </div>
+      <div class="doc" style="background:#fff">
+        <div class="t"><svg class="ic" style="width:18px;height:18px;color:var(--accent);vertical-align:-3px"><use href="#i-window"/></svg> Comparativa de proveedores</div>
+        <table class="sheet" style="margin-top:10px">
+          <tr><th>Proveedor</th><th>Precio</th><th>Plazo</th><th>Soporte</th></tr>
+          <tr><td>Proveedor A</td><td>$ 410 mil</td><td>16 sem.</td><td>8×5</td></tr>
+          <tr><td>Proveedor B</td><td>$ 455 mil</td><td>12 sem.</td><td>24×7</td></tr>
+          <tr><td>Proveedor C</td><td>$ 389 mil</td><td>20 sem.</td><td>8×5</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-eye"/></svg></div><p>Se ve aparte de la conversación</p></div>
+    <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-edit"/></svg></div><p>Se ajusta pidiéndolo en el chat</p></div>
+    <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-globe"/></svg></div><p>Se comparte con un enlace o se descarga</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tareas programadas</div>
+  <h2>Claude trabaja aunque tú no estés</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;flex:1">
+    <svg viewBox="0 0 470 330" width="470" height="330" role="img" aria-label="Calendario semanal con una tarea cada lunes a las 8:00">
+      <rect x="2" y="2" width="466" height="326" rx="16" fill="#fff" stroke="#dbe3ec" stroke-width="2"/>
+      <rect x="2" y="2" width="466" height="54" rx="16" fill="var(--navy)"/><rect x="2" y="40" width="466" height="16" fill="var(--navy)"/>
+      <text x="235" y="37" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Semana</text>
+      <g font-size="16" font-weight="700" fill="#5a6878" text-anchor="middle"><text x="62" y="86">Lun</text><text x="148" y="86">Mar</text><text x="234" y="86">Mié</text><text x="320" y="86">Jue</text><text x="406" y="86">Vie</text></g>
+      <g fill="#f2f6fa" stroke="#dbe3ec"><rect x="22" y="100" width="80" height="208" rx="10"/><rect x="108" y="100" width="80" height="208" rx="10"/><rect x="194" y="100" width="80" height="208" rx="10"/><rect x="280" y="100" width="80" height="208" rx="10"/><rect x="366" y="100" width="80" height="208" rx="10"/></g>
+      <rect x="26" y="112" width="72" height="72" rx="10" fill="var(--accent)"/>
+      <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="62" cy="140" r="15"/><path d="M62 132v8l6 4"/></g>
+      <text x="62" y="174" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">8:00</text>
+      <g stroke="var(--accent-soft)" stroke-width="2" stroke-dasharray="4 5"><line x1="98" y1="148" x2="440" y2="148"/></g>
+    </svg>
+    <div class="stack">
+      <div class="code" style="font-size:17px;padding:16px 20px">"Cada lunes a las 8:00, revisa los correos de la semana y hazme una lista de pendientes por cliente."</div>
+      <ul class="list">
+        <li><svg class="ic"><use href="#i-calendar"/></svg><span>Eliges la frecuencia: diaria, semanal, a una hora fija.</span></li>
+        <li><svg class="ic"><use href="#i-tool"/></svg><span>Usa las mismas herramientas y conectores que un chat normal.</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>El resultado se revisa igual que cualquier borrador.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-receipt"/></svg><span>Cocina</span>Es el pedido fijo de cada lunes: el chef ya sabe qué preparar.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Plugins</div>
+  <h2>Un paquete de habilidades para un área de trabajo</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:34px;align-items:center;flex:1">
+    <svg viewBox="0 0 440 340" width="440" height="340" role="img" aria-label="Tres piezas de rompecabezas se unen a Claude">
+      <circle cx="220" cy="170" r="74" fill="var(--navy)"/>
+      <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><svg x="190" y="128" width="60" height="60"><use href="#i-chef"/></svg></g>
+      <text x="220" y="214" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Claude</text>
+      <g stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 6"><line x1="220" y1="96" x2="220" y2="64"/><line x1="156" y1="207" x2="112" y2="240"/><line x1="284" y1="207" x2="328" y2="240"/></g>
+      <g fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2.5"><rect x="180" y="4" width="80" height="60" rx="12"/><rect x="40" y="236" width="80" height="60" rx="12"/><rect x="320" y="236" width="80" height="60" rx="12"/></g>
+      <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg x="206" y="20" width="28" height="28"><use href="#i-plug"/></svg><svg x="66" y="252" width="28" height="28"><use href="#i-book"/></svg><svg x="346" y="252" width="28" height="28"><use href="#i-users"/></svg></g>
+      <g font-size="15" font-weight="700" fill="#0f2a47" text-anchor="middle"><text x="80" y="318">Habilidades</text><text x="360" y="318">Subagentes</text><text x="272" y="40" text-anchor="start">Conectores</text></g>
+    </svg>
+    <div class="stack">
+      <div class="card" style="display:flex;gap:14px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-plug"/></svg></div><p><strong>Conectores:</strong> acceso a tus herramientas, como correo, Drive o el CRM.</p></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-book"/></svg></div><p><strong>Habilidades:</strong> cómo hacer un trabajo a la manera de tu empresa.</p></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-users"/></svg></div><p><strong>Subagentes:</strong> ayudantes para partes específicas de la tarea.</p></div>
+      <div class="card dark" style="display:flex;gap:14px;align-items:center;padding:14px 18px"><div class="bubble"><svg class="ic"><use href="#i-puzzle"/></svg></div><p>Un <strong>plugin</strong> junta las tres cosas para un área: ventas, finanzas, legal…</p></div>
+    </div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-utensils"/></svg><span>Cocina</span>Es el kit de una especialidad: utensilios, recetas y ayudantes.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Modos</div>
+  <h2>Cuánta libertad le das cuando actúa</h2>
+  <svg viewBox="0 0 1128 46" width="1128" height="46" aria-hidden="true">
+    <defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="var(--accent-soft)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+    <rect x="0" y="26" width="1128" height="12" rx="6" fill="url(#gm)"/>
+    <text x="0" y="18" font-size="15" font-weight="700" fill="#5a6878">MENOS LIBERTAD</text>
+    <text x="1128" y="18" font-size="15" font-weight="700" fill="#5a6878" text-anchor="end">MÁS LIBERTAD</text>
+  </svg>
+  <div class="flow" style="margin-top:10px">
+    <div class="step" style="padding:16px"><div class="bubble"><svg class="ic"><use href="#i-list"/></svg></div><div class="n">Planificación</div><h3>Solo propone</h3><p>Arma el plan y no toca nada hasta que lo apruebes.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="bubble"><svg class="ic"><use href="#i-hand"/></svg></div><div class="n">Manual</div><h3>Pide permiso</h3><p>Te pregunta antes de cada acción.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step" style="padding:16px"><div class="bubble"><svg class="ic"><use href="#i-edit"/></svg></div><div class="n">Aceptar ediciones</div><h3>Edita solo</h3><p>Cambia archivos sin preguntar; lo demás lo consulta.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step human" style="padding:16px"><div class="bubble"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="n">Automático</div><h3>Actúa solo</h3><p>Pregunta solo lo delicado, como borrar archivos.</p></div>
+  </div>
+  <p class="muted" style="font-size:15.5px;margin-top:14px">Aplican cuando Claude trabaja con tus archivos y herramientas (Cowork y Claude Code). En Cowork verás Manual y Auto.</p>
+  <div class="takeaway"><svg class="ic"><use href="#i-shield"/></svg><span>Regla</span>Empieza con Planificación o Manual. Da más libertad cuando ya confías en el resultado.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Cómo pedir bien</div>
+  <h2>Las 5 piezas de una buena instrucción</h2>
+  <div class="split">
+    <div class="code" style="font-size:17.5px;align-self:start"><b>[ROL]</b>      Actúa como consultor de preventa de una empresa de TI en Monterrey.
+<b>[TAREA]</b>    Redacta un borrador de propuesta.
+<b>[CONTEXTO]</b> Es para Laura, Gerente de Operaciones; la pidió antes del 7 de diciembre.
+<b>[FORMATO]</b>  5 secciones, máximo una página, preguntas abiertas en tabla.
+<b>[REGLAS]</b>   No inventes precios. Lo que no esté en las notas va a preguntas.</div>
+    <div class="stack">
+      <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble bad"><svg class="ic"><use href="#i-x"/></svg></div><p><strong>Así no:</strong> "Hazme un correo."</p></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble ok"><svg class="ic"><use href="#i-check"/></svg></div><p><strong>Así sí:</strong> "Correo para Laura, que espera la propuesta el 25; pide 2 datos; tono cordial; 100 palabras."</p></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><p>Pide que <strong>marque lo que falta</strong> en lugar de suponerlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B3</b>BLOQUE A · 40 MIN</div>
+  <h1>Pedir y leer</h1>
+  <div class="chips">
+    <span class="chip"><svg class="ic"><use href="#i-edit"/></svg>1.1 Prompt básico contra mejorado</span>
+    <span class="chip"><svg class="ic"><use href="#i-doc"/></svg>1.2 Leer un RFP con fuente</span>
+    <span class="chip"><svg class="ic"><use href="#i-users"/></svg>1.3 De transcripción a acta</span>
+  </div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 1.1</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>12 min</span></div>
+  <h2>El mismo trabajo, dos instrucciones</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Claude · prompt básico</b></div>
+      <div class="body">
+        <div class="msg me">Haz una propuesta para el cliente de estas notas.</div>
+        <div class="msg ai bad"><span class="who">Claude</span>Propuesta de solución integral de clase mundial… <span class="mark-y">Inversión: $620,000 MXN</span> · <span class="mark-y">Integración con el portal de pedidos incluida</span>…</div>
+        <div class="msg me">Actúa como consultor de preventa… 5 secciones… No inventes precios…</div>
+        <div class="msg ai good"><span class="who">Claude</span><b>Preguntas abiertas:</b> ¿Se incluye el módulo de clientes? ¿Cuántos usuarios simultáneos? · Presupuesto: 400–500 mil, <b>lo aprueba el director de finanzas</b>.</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div><div class="label">Archivo</div><span class="file"><svg class="ic"><use href="#i-doc"/></svg>notas-reunion.txt</span></div>
+      <div><div class="label">Fíjense en</div>
+        <ul class="list"><li><svg class="ic"><use href="#i-alert"/></svg><span>¿Inventó precios o alcances?</span></li><li><svg class="ic"><use href="#i-user"/></svg><span>¿Dijo quién aprueba el presupuesto?</span></li><li><svg class="ic"><use href="#i-list"/></svg><span>¿Separó lo que falta?</span></li></ul></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Rol + tarea + contexto + formato + reglas. Y se itera; no se repite.</div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 1.2</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>14 min</span></div>
+  <h2>Leer un RFP y citar la fuente</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>rfp-wms-manufacturas-del-norte.pdf</b></div>
+      <div class="doc">
+        <div class="t">RFP MDN-TI-2026-014 · WMS en Java sobre AWS</div>
+        <div class="h">3.3 Requisitos no funcionales</div>
+        <div>Usuarios: hasta 35 concurrentes · Disponibilidad: 99.9 %</div>
+        <div><span class="mark-y"><b>Hospedaje:</b> la información debe residir en centros de datos ubicados en México.</span></div>
+        <div class="h">8. Condiciones comerciales</div>
+        <div>Fianza de 10 % · <span class="mark-y">Penalización de 1 % por semana de retraso</span></div>
+        <div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div>
+      </div>
+      <div class="body" style="border-top:1px solid var(--line);background:#fafcfe">
+        <div class="msg ai"><span class="who">Claude</span>El hospedaje debe estar en México <span class="cite">RFP §3.3</span>. El presupuesto: <b>no lo indica el RFP.</b></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div><div class="label">Situación</div><p style="font-size:19px">El RFP llega la noche antes de la reunión.</p></div>
+      <div><div class="label">Lo vamos a verificar</div>
+        <ul class="list"><li><svg class="ic"><use href="#i-search"/></svg><span>Pedimos la sección exacta… y abrimos el PDF</span></li><li><svg class="ic"><use href="#i-alert"/></svg><span>Preguntamos algo que el RFP <strong>no dice</strong></span></li><li><svg class="ic"><use href="#i-eye"/></svg><span>¿Lo reconoce o lo inventa?</span></li></ul></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Si la respuesta sirve para decidir, pide la sección y ábrela.</div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 1.3</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>14 min</span></div>
+  <h2>De una transcripción de Teams a acuerdos claros</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>transcripcion-discovery.txt</b></div>
+      <div class="body" style="font-family:'Cascadia Mono',Consolas,monospace;font-size:13.5px;line-height:1.55;gap:6px">
+        <div><span class="muted">00:02:47</span> <b>Laura:</b> En el RFP lo pusimos como deseable, pero <span class="mark-y">el director sí lo quiere</span>.</div>
+        <div><span class="muted">00:03:05</span> <b>Rogelio:</b> El proveedor del portal tarda como <span class="mark-y">seis semanas</span>.</div>
+        <div><span class="muted">00:04:22</span> <b>Laura:</b> El presupuesto es <span class="mark-y">solo del software</span>.</div>
+        <div><span class="muted">00:04:45</span> <b>Héctor:</b> En el RFP pusimos 35, pero <span class="mark-y">van a ser como 50</span>.</div>
+        <div><span class="muted">00:05:53</span> <b>Héctor:</b> El Excel tiene tres años de movimientos…</div>
+        <div><span class="muted">00:06:01</span> <b>Laura:</b> Eso lo platicamos después.</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div><div class="label">Claude entrega</div>
+        <ul class="list"><li><svg class="ic"><use href="#i-check"/></svg><span>Acuerdos y tareas con responsable</span></li><li><svg class="ic"><use href="#i-alert"/></svg><span><strong>Contradicciones con el RFP</strong></span></li><li><svg class="ic"><use href="#i-clock"/></svg><span>Riesgos para el plazo</span></li><li><svg class="ic"><use href="#i-mail"/></svg><span>Correo de seguimiento</span></li></ul></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Lo que no se dijo se marca "Por confirmar"; no se rellena con imaginación.</div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B3</b>BLOQUE B · 40 MIN</div>
+  <h1>Producir entregables</h1>
+  <div class="chips">
+    <span class="chip"><svg class="ic"><use href="#i-table"/></svg>1.4 Del chat a Excel y Word</span>
+    <span class="chip"><svg class="ic"><use href="#i-chart"/></svg>1.5 Informe a partir de datos</span>
+    <span class="chip"><svg class="ic"><use href="#i-folder"/></svg>1.6 Proyecto reutilizable</span>
+    <span class="chip"><svg class="ic"><use href="#i-users"/></svg>Práctica guiada</span>
+  </div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 1.4</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>12 min</span></div>
+  <h2>Del chat al archivo: Excel y Word reales</h2>
+  <div class="split">
+    <div style="position:relative">
+      <div class="win" style="position:absolute;left:0;top:0;width:92%">
+        <div class="bar"><i></i><i></i><i></i><b>matriz-cumplimiento-rfp.xlsx</b></div>
+        <table class="sheet">
+          <tr><th></th><th>Clave</th><th>Requisito</th><th>Tipo</th><th>Riesgo</th></tr>
+          <tr><td class="rh">2</td><td>RF-01</td><td>Entradas y salidas con escáner</td><td>Obligatorio</td><td><span class="pill p3">Bajo</span></td></tr>
+          <tr><td class="rh">3</td><td>RF-08</td><td>Terminales Android turno nocturno</td><td>Obligatorio</td><td><span class="pill p2">Medio</span></td></tr>
+          <tr><td class="rh">4</td><td>RD-01</td><td>Módulo de clientes (portal de pedidos)</td><td>Deseable</td><td><span class="pill p1">Alto</span></td></tr>
+          <tr><td class="rh">5</td><td>NF</td><td>Hospedaje en México</td><td>No funcional</td><td><span class="pill p2">Medio</span></td></tr>
+        </table>
+      </div>
+      <div class="win" style="position:absolute;right:0;top:215px;width:58%">
+        <div class="bar"><i></i><i></i><i></i><b>propuesta-tecnica-borrador.docx</b></div>
+        <div class="doc" style="padding:14px 18px"><div class="t" style="font-size:16px">Propuesta técnica · WMS</div><div class="h" style="font-size:13px">1. Resumen ejecutivo</div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="h" style="font-size:13px">3. Cronograma por fases</div><div class="ln" style="width:90%"></div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div><div class="label">Fíjense en</div>
+        <ul class="list"><li><svg class="ic"><use href="#i-cpu"/></svg><span>Claude <strong>ejecuta código</strong> para construir el archivo</span></li><li><svg class="ic"><use href="#i-eye"/></svg><span>Lo abrimos en Excel y en Word</span></li><li><svg class="ic"><use href="#i-user"/></svg><span>Dejé la columna "Responsable" vacía a propósito</span></li></ul></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Todo archivo generado se abre y se revisa antes de compartirlo.</div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 1.5</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>12 min</span></div>
+  <h2>El informe mensual de SLA</h2>
+  <div class="grid g3">
+    <div class="card kpi"><div class="bubble"><svg class="ic"><use href="#i-list"/></svg></div><div class="v">193</div><div class="l">tickets de noviembre de la mesa de ayuda que Sygno opera</div></div>
+    <div class="card kpi"><div class="bubble"><svg class="ic"><use href="#i-target"/></svg></div><div class="v">95<small> %</small></div><div class="l">meta contractual de cumplimiento de SLA</div></div>
+    <div class="card kpi dark"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><div class="v" style="color:#fff">¿?</div><div class="l" style="color:#cfdced">Claude calcula, grafica y redacta. <strong>Nosotros recalculamos en Excel.</strong></div></div>
+  </div>
+  <p style="margin-top:20px"><span class="file"><svg class="ic"><use href="#i-table"/></svg>tickets-soporte-noviembre.csv</span></p>
+  <div class="takeaway"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Los números de un informe se recalculan por otra vía antes de enviarlo.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lo que encontramos</div>
+  <h2>Noviembre: 85.5 % contra una meta de 95 %</h2>
+  <div class="split" style="grid-template-columns:1.45fr .55fr">
+    <svg viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="Cumplimiento de SLA por semana: S1 90.2, S2 95.0, S3 70.0, S4 92.9, S5 90.0; meta 95">
+      <title>Cumplimiento de SLA por semana, noviembre</title>
+      <g stroke="#e8edf3" stroke-width="1"><line x1="60" y1="40" x2="700" y2="40"/><line x1="60" y1="110" x2="700" y2="110"/><line x1="60" y1="180" x2="700" y2="180"/><line x1="60" y1="250" x2="700" y2="250"/><line x1="60" y1="320" x2="700" y2="320"/></g>
+      <g font-size="14" fill="#5a6878" text-anchor="end"><text x="50" y="45">100 %</text><text x="50" y="115">75 %</text><text x="50" y="185">50 %</text><text x="50" y="255">25 %</text><text x="50" y="325">0 %</text></g>
+      <!-- escala: 0 % = y320, 100 % = y40 → 2.8 px por punto -->
+      <g fill="#21507f">
+        <path d="M92 320V71.4a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4V320z"><title>Semana 1 (1–7 nov): 90.2 %, 41 tickets</title></path>
+        <path d="M216 320V58a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4V320z"><title>Semana 2 (8–14 nov): 95.0 %, 40 tickets</title></path>
+        <path d="M464 320V63.9a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4V320z"><title>Semana 4 (22–28 nov): 92.9 %, 42 tickets</title></path>
+        <path d="M588 320V72a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4V320z"><title>Semana 5 (29–30 nov): 90.0 %, 10 tickets</title></path>
+      </g>
+      <path d="M340 320V128a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4V320z" fill="var(--accent)"><title>Semana 3 (15–21 nov): 70.0 %, 60 tickets</title></path>
+      <line x1="60" y1="54" x2="700" y2="54" stroke="#0f2a47" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="700" y="47" text-anchor="end" font-size="14" font-weight="700" fill="#0f2a47">Meta 95 %</text>
+      <g font-size="17" font-weight="700" fill="#fff" text-anchor="middle"><text x="136" y="94">90.2</text><text x="260" y="80">95.0</text><text x="384" y="150">70.0</text><text x="508" y="86">92.9</text><text x="632" y="94">90.0</text></g>
+      <g font-size="15" fill="#5a6878" text-anchor="middle"><text x="136" y="344">Sem 1</text><text x="260" y="344">Sem 2</text><text x="384" y="344" font-weight="700" fill="#172230">Sem 3</text><text x="508" y="344">Sem 4</text><text x="632" y="344">Sem 5</text></g>
+      <text x="384" y="372" text-anchor="middle" font-size="14" fill="#5a6878">pico de impresoras en Santa Catarina</text>
+    </svg>
+    <div class="stack">
+      <div class="card kpi"><div class="v" style="color:var(--accent)">18</div><div class="l">tickets de impresoras Zebra de línea en Santa Catarina, del 16 al 21 de noviembre</div></div>
+      <div class="card kpi"><div class="v">33<small> %</small></div><div class="l">de esos tickets se resolvieron a tiempo</div></div>
+      <div class="card kpi"><div class="v">4.4<small>/5</small></div><div class="l">satisfacción promedio (135 respuestas)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 1.6</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>8 min</span></div>
+  <h2>Un proyecto por cliente, y mejorar un texto</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Proyecto · Preventa · Manufacturas del Norte</b></div>
+      <div class="body">
+        <div class="card" style="padding:12px 14px"><div class="label" style="margin-bottom:4px">Instrucciones</div><p style="font-size:14.5px">Español de México · cita documento y sección · nunca precios · contradicciones en sección aparte · "[POR CONFIRMAR]"</p></div>
+        <div><div class="label" style="margin-bottom:6px">Archivos</div><span class="file"><svg class="ic"><use href="#i-doc"/></svg>rfp-wms….pdf</span><span class="file"><svg class="ic"><use href="#i-doc"/></svg>transcripcion….txt</span><span class="file"><svg class="ic"><use href="#i-doc"/></svg>notas-reunion.txt</span></div>
+        <div class="msg me">Prepara la agenda de la presentación de finalistas y las 6 preguntas más probables del comité.</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="label">Sin pegar nada</div><p>El proyecto ya sabe quién es el cliente y cómo escribe Sygno.</p></div>
+      <div class="card"><div class="label">Mejorar un texto</div><p>Un correo que culpa a terceros y no da fecha. Lo reescribimos y pedimos <strong>la lista de cambios</strong>.</p></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Lo que repites más de dos veces va a las instrucciones del proyecto.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Práctica guiada · 8 min</div>
+  <h2>Díganme una tarea de su semana</h2>
+  <div class="split" style="grid-template-columns:1.3fr .7fr">
+    <div class="code"><b>Actúa como</b> [rol].
+<b>Tarea:</b> [qué quieres lograr].
+<b>Contexto:</b> [para quién es y para qué].
+<b>Entrada:</b> [información que te pego o adjunto].
+<b>Salida:</b> [formato y longitud].
+<b>Reglas:</b> [qué evitar, qué no inventar, qué marcar como pendiente].</div>
+    <div class="stack">
+      <div class="card" style="display:flex;gap:12px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-user"/></svg></div><p>¿Quién lo va a leer?</p></div>
+      <div class="card" style="display:flex;gap:12px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-list"/></svg></div><p>¿Qué debe contener?</p></div>
+      <div class="card" style="display:flex;gap:12px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-x"/></svg></div><p>¿Qué no debe incluir?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B4</b>10 MIN</div>
+  <h1>Cierre</h1>
+  <p class="sub">Pedir, leer y producir. Y revisar siempre.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lo que vimos</div>
+  <h2>Claude hizo el borrador; nosotros pusimos el criterio</h2>
+  <div class="flow">
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-edit"/></svg></div><div class="n">Pedir</div><h3>Instrucciones claras</h3><p>Modelo y esfuerzo adecuados, las 5 piezas. Iterar.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-search"/></svg></div><div class="n">Leer</div><h3>Con fuente</h3><p>RFP y transcripción: secciones citadas y contradicciones.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-table"/></svg></div><div class="n">Producir</div><h3>Archivos reales</h3><p>Excel, Word e informe con gráfica.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step human"><div class="bubble"><svg class="ic"><use href="#i-user"/></svg></div><div class="n">Revisar</div><h3>Una persona</h3><p>Verifica, recalcula y decide antes de enviar.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble navy"><svg class="ic"><use href="#i-lock"/></svg></div><p>Nada de datos de clientes en cuentas no autorizadas.</p></div>
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble navy"><svg class="ic"><use href="#i-shield"/></svg></div><p>Todo lo que sale con el nombre de Sygno lo revisa una persona.</p></div>
+  </div>
+</section>
+
+<section class="slide cover">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="kicker">Próxima sesión · Día 2</div>
+  <h1>Automatización y Agentes de IA</h1>
+  <p class="sub">Sygno ya ganó el proyecto y opera la mesa de ayuda del cliente. Vamos a construir un agente que consulta, propone, usa herramientas y sabe cuándo no responder.</p>
+  <div class="meta"><span><svg class="ic"><use href="#i-chat"/></svg>Gracias · Preguntas</span><span><svg class="ic"><use href="#i-user"/></svg><a href="https://www.linkedin.com/in/jeschb7/">linkedin.com/in/jeschb7</a></span><span><svg class="ic"><use href="#i-building"/></svg>Formativa S.A.C. para Sygno</span></div>
+</section>
+
+</div>
+<div id="bar"></div><div id="count"></div>
+<div id="help">← → navegar · F pantalla completa</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var foot="Formativa S.A.C. para Sygno · Día 1 · Claude IA para el trabajo diario · Ing. Jesús A. Chávez Becerra";
+  slides.forEach(function(s){ if(!s.dataset.foot) s.dataset.foot=foot; });
+  var i=0, bar=document.getElementById('bar'), count=document.getElementById('count');
+  function fit(){var st=document.getElementById('stage');var k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i);});
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen();} }
+  });
+  document.getElementById('stage').addEventListener('click',function(e){ if(e.target.closest('a')) return; if(e.clientX>innerWidth/2) show(i+1); else show(i-1); });
+  fit(); var h=parseInt(location.hash.slice(1),10); show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Ahora crea propuesta-tecnica-borrador.docx con la estructura que exige la sección 6 del RFP (sin propuesta económica). Usa títulos de Word, una tabla de cronograma por fases y la leyenda final "Borrador generado con apoyo de IA. Pendiente de revisión."

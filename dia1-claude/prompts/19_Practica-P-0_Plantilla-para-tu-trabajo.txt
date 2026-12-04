@@ -1,0 +1,6 @@
+Actúa como [rol].
+Tarea: [qué quieres lograr].
+Contexto: [para quién es y para qué].
+Entrada: [información que te pego o adjunto].
+Salida: [formato y longitud].
+Reglas: [qué evitar, qué no inventar, qué marcar como pendiente].

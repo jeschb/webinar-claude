@@ -1,0 +1,3 @@
+Mi compañero escribió este correo para el cliente. Mejóralo: tono profesional, sin culpar a terceros, con una fecha propuesta y un siguiente paso claro. Dame la versión final y, aparte, una lista de lo que cambiaste y por qué.
+
+[pega archivos-demo/correo-borrador-colega.txt]

@@ -1,0 +1,9 @@
+Con el RFP adjunto y la transcripción de la reunión, crea un archivo de Excel llamado matriz-cumplimiento-rfp.xlsx con:
+
+- Hoja "Requisitos": una fila por requisito (RF, RD y no funcionales) con columnas Clave | Requisito | Tipo (Obligatorio/Deseable/No funcional) | Sección RFP | Cómo lo cubriríamos (borrador breve) | Riesgo (Alto/Medio/Bajo) | Pregunta abierta | Responsable Sygno (deja vacío).
+- Hoja "Fechas": calendario del proceso.
+- Hoja "Cambios": diferencias entre el RFP y lo dicho en la reunión.
+
+Formato: encabezados en negritas con color, filtros activados, columnas ajustadas al texto. No inventes datos; si algo falta, escribe "Por confirmar".
+
+[pega transcripcion-discovery.txt]

@@ -1,0 +1,6 @@
+Actúa como gerente de cuenta.
+Tarea: responde a un cliente molesto porque su proyecto se retrasó una semana.
+Contexto: el retraso fue por un cambio de alcance que el cliente pidió.
+Entrada: el cliente escribió "Esto es inaceptable, nos prometieron el viernes".
+Salida: correo de 120 palabras como máximo.
+Reglas: no culpes al cliente; propone una fecha y una llamada.

@@ -1,0 +1,14 @@
+Reunión con Manufacturas del Norte, lunes 23 de noviembre, 10:00 am, videollamada (45 min).
+Asistentes: Laura Ramírez (Gerente de Operaciones, cliente), Héctor Garza (Jefe de Almacén, cliente), Carlos Ortiz (Preventa, Sygno), Ana Velarde (Consultora, Sygno).
+
+- Inventario en Excel compartido, se actualiza a mano dos veces por semana. Diferencias de inventario de 6-8% en el último cierre (dato de Héctor).
+- Quieren sistema web de control de almacenes (WMS = Warehouse Management System) para dos plantas: Apodaca y Santa Catarina. Plataforma completa (front y back), en AWS como todo lo que ya tienen.
+- Turno nocturno: operadores sin acceso fácil a computadora. Héctor sugiere terminales móviles / escáner.
+- Presupuesto estimado: entre 400 y 500 mil pesos. Lo aprueba el director de finanzas (no estuvo en la llamada).
+- Primera versión en 4 meses; ideal antes del inventario anual de abril.
+- Ana: podría servir un tablero de indicadores para el comité directivo.
+- Laura pidió propuesta antes del 7 de diciembre.
+- Van a mandar un RFP formal esta semana.
+- Pendiente: confirmar si también quieren un módulo para clientes conectado a su portal de pedidos (estado de pedidos y embarques). Su portal de pedidos actual está en Java, en AWS, y lo mantiene un proveedor externo.
+- Pendiente: Héctor no sabe cuántos usuarios simultáneos; lo confirma.
+- Sygno ya les da mesa de ayuda de TI desde 2025 (contrato de soporte vigente).

@@ -1,0 +1,3 @@
+Haz una propuesta para el cliente de estas notas.
+
+[pega notas-reunion.txt]
