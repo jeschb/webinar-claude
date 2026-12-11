@@ -1,0 +1,1 @@
+¿Qué archivos hay en esta carpeta y para qué sirve cada uno? Respóndeme con una tabla de dos columnas: archivo y para qué sirve.

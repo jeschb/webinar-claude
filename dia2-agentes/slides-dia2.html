@@ -1,0 +1,740 @@
+<!doctype html>
+<!--
+  Autor e instructor: Ing. Jesús A. Chávez Becerra · https://www.linkedin.com/in/jeschb7/ · Organiza: Formativa S.A.C. · Cliente: Sygno · 2026
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes de IA · Día 2</title>
+<meta name="author" content="Ing. Jesús A. Chávez Becerra">
+<meta name="description" content="Material del ciclo de webinars que Formativa S.A.C. organiza para Sygno. Autor e instructor: Ing. Jesús A. Chávez Becerra · https://www.linkedin.com/in/jeschb7/">
+<style>
+/* Autor e instructor: Ing. Jesús A. Chávez Becerra · https://www.linkedin.com/in/jeschb7/ · Organiza: Formativa S.A.C. · Cliente: Sygno · 2026 */
+:root{
+  --navy:#0f2a47; --navy-2:#173b63; --navy-3:#21507f; --ink:#172230; --muted:#5a6878; --line:#dbe3ec;
+  --paper:#ffffff; --tint:#f2f6fa; --accent:#0e7c7b; --accent-2:#16a39f; --accent-soft:#9fe0dc; --accent-bg:#e3f4f3;
+  --ok:#17804d; --ok-bg:#e3f4ea; --bad:#b42318; --bad-bg:#fdeceb; --warn:#a15c00; --warn-bg:#fff3dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a1422;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:60px 76px 58px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide::after{content:attr(data-foot);position:absolute;left:76px;bottom:22px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.slide::before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(var(--accent),var(--accent-2))}
+.cover::before,.section::before,.rule::before{display:none}
+.kicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--accent)}
+h1{font-size:62px;line-height:1.04;font-weight:700;color:var(--navy);letter-spacing:-.015em}
+h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--navy);margin-bottom:26px;letter-spacing:-.012em}
+h3{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.2}
+p,li{font-size:22px;line-height:1.42}
+ul{list-style:none}
+.muted{color:var(--muted)}
+strong{color:var(--navy)}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hl{color:var(--accent)}
+/* ---------- portada / secciones ---------- */
+.cover,.section{color:#fff;justify-content:center;background:radial-gradient(1200px 700px at 85% 30%,var(--navy-3) 0%,var(--navy) 55%,#0a1d33 100%)}
+.cover h1,.section h1{color:#fff;max-width:760px}
+.cover .kicker,.section .kicker{color:var(--accent-soft)} .cover .kicker::before,.section .kicker::before{background:var(--accent-soft)}
+.cover .sub,.section .sub{font-size:25px;margin-top:20px;color:#cfdced;max-width:720px;line-height:1.4}
+.cover .meta{position:absolute;left:76px;bottom:58px;font-size:18px;color:#b9cbe0;line-height:1.6;display:flex;gap:28px}
+.cover .meta span{display:flex;align-items:center;gap:8px}
+.slide a{color:inherit;text-decoration:none}
+.cover::after,.section::after{color:#8ea6c2}
+.deco{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:600px;height:600px;opacity:.95;pointer-events:none}
+.section .num{font-size:22px;font-weight:700;letter-spacing:.2em;color:var(--accent-soft);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.section .num b{font-size:96px;line-height:1;color:#fff;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:760px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:17px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#e6eef8}
+.chip .ic{color:var(--accent-soft);width:18px;height:18px}
+/* ---------- layout ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.split{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;flex:1;min-height:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+/* ---------- tarjetas ---------- */
+.card{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative}
+.card p,.card li{font-size:18.5px;line-height:1.4}
+.icard{display:flex;flex-direction:column;gap:12px}
+.bubble{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent)}
+.bubble .ic{width:30px;height:30px}
+.card .bubble{flex:none}
+.bubble.navy{background:var(--navy);color:#fff}
+.bubble.ok{background:var(--ok-bg);color:var(--ok)} .bubble.bad{background:var(--bad-bg);color:var(--bad)}
+.card.dark{background:linear-gradient(160deg,var(--navy-2),var(--navy));border-color:var(--navy);color:#e8f0f8}
+.card.dark h3,.card.dark strong{color:#fff} .card.dark .bubble{background:rgba(255,255,255,.12);color:var(--accent-soft)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)} .tag.bad{background:var(--bad-bg);color:var(--bad)} .tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag .ic{width:15px;height:15px;stroke-width:2.6}
+.list li{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;font-size:19px;line-height:1.38}
+.list li .ic{width:22px;height:22px;margin-top:2px;color:var(--accent)}
+.list.ok li .ic{color:var(--ok)} .list.bad li .ic{color:var(--bad)}
+/* ---------- números ---------- */
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi .v{font-size:58px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:28px;font-weight:700}
+.kpi .l{font-size:17px;color:var(--muted);line-height:1.35}
+.kpi .bubble{margin-bottom:10px}
+/* ---------- tablas ---------- */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:18.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:12px 16px;font-size:16px;letter-spacing:.02em}
+td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:middle;line-height:1.32}
+tr:nth-child(even) td{background:var(--tint)}
+td .ic{width:20px;height:20px;vertical-align:-4px;margin-right:8px;color:var(--accent)}
+/* ---------- regla ---------- */
+.rule{justify-content:center;background:linear-gradient(120deg,var(--accent-bg) 0%,#fff 70%)}
+.rule .mark{font-size:200px;line-height:.6;color:var(--accent);opacity:.25;font-family:Georgia,serif;height:90px}
+.rule blockquote{font-size:52px;line-height:1.16;font-weight:700;color:var(--navy);max-width:1060px;letter-spacing:-.01em}
+.rule .who{margin-top:30px;font-size:19px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.rule .who .ic{color:var(--accent)}
+/* ---------- demo ---------- */
+.demo-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:7px 14px;border-radius:999px;letter-spacing:.05em}
+.badge .ic{width:16px;height:16px;fill:#fff;stroke:none}
+.time{display:inline-flex;align-items:center;gap:6px;font-size:17px;color:var(--muted);font-weight:600}
+.time .ic{width:18px;height:18px}
+.demo h2{margin-bottom:20px}
+.label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.file{display:inline-flex;align-items:center;gap:8px;font-family:"Cascadia Mono",Consolas,monospace;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;color:var(--navy)}
+.file .ic{width:17px;height:17px;color:var(--accent)}
+.takeaway{margin-top:auto;display:flex;align-items:center;gap:16px;background:var(--navy);color:#fff;border-radius:14px;padding:15px 22px;font-size:20.5px;font-weight:600}
+.takeaway .ic{width:26px;height:26px;color:var(--accent-soft)}
+.takeaway span{color:var(--accent-soft);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.14em}
+/* ---------- maquetas ---------- */
+.win{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(15,42,71,.35),0 2px 6px rgba(15,42,71,.06);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.win .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f5f8fb;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#d5dde6;display:block}
+.win .bar b{margin-left:8px;font-weight:600;color:var(--ink)}
+.win .body{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:15.5px;line-height:1.42}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--tint);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ai b{color:var(--navy)} .msg .who{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.msg.bad{border-color:#f2b8b5;background:var(--bad-bg)} .msg.good{border-color:#a8dcbf;background:var(--ok-bg)}
+.cite{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-bg);border-radius:6px;padding:1px 6px;margin-left:4px}
+.sheet{width:100%;border-collapse:collapse;font-size:14px;border:none;border-radius:0}
+.sheet th{background:#1d6f42;color:#fff;font-size:13px;padding:7px 9px;font-weight:600}
+.sheet td{border:1px solid #e3e8ee;padding:6px 9px;font-size:13.5px;background:#fff!important}
+.sheet td.rh{background:#f3f5f7!important;color:#8a96a3;text-align:center;width:28px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pill.p1{background:var(--bad-bg);color:var(--bad)} .pill.p2{background:var(--warn-bg);color:var(--warn)} .pill.p3{background:#e6eef8;color:var(--navy-3)} .pill.p4{background:#eef1f4;color:#5a6878}
+.doc{padding:22px 26px;font-size:14px;line-height:1.5;color:#2a3440}
+.doc .t{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.doc .h{font-size:15px;font-weight:700;color:var(--navy-3);margin:10px 0 4px}
+.doc .ln{height:8px;border-radius:4px;background:#e4eaf0;margin:7px 0}
+.mail .hd{font-size:14px;color:var(--muted);line-height:1.6;border-bottom:1px solid var(--line);padding-bottom:10px}
+.mail .hd b{color:var(--ink)} .mail .subj{font-size:17px;font-weight:700;color:var(--bad);margin-top:4px}
+.mail .tx{font-size:15.5px;line-height:1.5;margin-top:10px}
+.mark-y{background:#fff1b8;border-radius:3px;padding:0 3px}
+/* ---------- flujo ---------- */
+.flow{display:flex;align-items:stretch;margin-top:4px}
+.flow .step{flex:1;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.flow .arrow{width:40px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.flow .arrow .ic{width:26px;height:26px;stroke-width:2.6}
+.flow .step .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.flow .step p{font-size:17.5px;line-height:1.38}
+.flow .tag{font-size:12.5px;letter-spacing:.04em;padding:4px 9px}
+.flow .step.human{background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#e8f0f8;border-color:var(--navy)}
+.flow .step.human h3{color:#fff} .flow .step.human .n{color:var(--accent-soft)} .flow .step.human .bubble{background:rgba(255,255,255,.12);color:var(--accent-soft)}
+.code{font-family:"Cascadia Mono",Consolas,monospace;background:#0d2036;color:#e6eef7;border-radius:14px;padding:22px 26px;font-size:19px;line-height:1.65;white-space:pre-wrap}
+.code b{color:var(--accent-soft)}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s;z-index:5}
+#count{position:fixed;right:16px;bottom:10px;color:#8aa0b8;font-size:13px;z-index:5;font-variant-numeric:tabular-nums}
+.navb{position:fixed;bottom:18px;width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,42,71,.78);color:#fff;font-size:30px;line-height:64px;text-align:center;z-index:6;opacity:.55;transition:opacity .15s,transform .15s,background .15s;font-family:inherit;padding:0}
+.navb:hover{opacity:1;background:var(--accent);transform:scale(1.08)}
+#prevb{left:18px}#nextb{right:18px;bottom:44px}
+#help{position:fixed;right:16px;top:12px;color:#8aa0b8;font-size:12px;z-index:5;opacity:.7}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;animation:none}
+  #bar,#count,#help,.navb{display:none!important}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3h4v2a2 2 0 1 0 4 0V3h3v7h-2a2 2 0 1 0 0 4h2v7h-7v-2a2 2 0 1 0-4 0v2H3v-7h2a2 2 0 1 0 0-4H3V3z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-4.6-2.2L3 15.5a1.6 1.6 0 0 1 2.4-2l2.6 2.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"/><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11l-3 3-1.5-1.5a1.4 1.4 0 0 1 0-2L14 7l2 1 3-1 3 5-3 3"/><path d="M2 12l3-5 3 1 2-1"/><path d="M5 12l4 4a1.4 1.4 0 0 0 2-2"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V21H6z"/><path d="M6 17h12"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.4.4 1.3 1.6 2.4 2.5 2.4z"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 2v20M12 7h5M12 11h5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+</svg>
+<div id="stage">
+<section class="slide cover">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="kicker">Ciclo de webinars para Sygno · Día 2 de 2</div>
+  <h1>Automatización y Agentes de IA</h1>
+  <p class="sub">De la regla fija al agente que consulta, propone y actúa con límites.</p>
+  <div class="chips">
+    <span class="chip"><svg class="ic"><use href="#i-flow"/></svg>Reglas</span>
+    <span class="chip"><svg class="ic"><use href="#i-book"/></svg>Conocimiento</span>
+    <span class="chip"><svg class="ic"><use href="#i-tool"/></svg>Herramientas</span>
+    <span class="chip"><svg class="ic"><use href="#i-shield"/></svg>Límites</span>
+  </div>
+  <div class="meta"><span><svg class="ic"><use href="#i-user"/></svg><a href="https://www.linkedin.com/in/jeschb7/">Ing. Jesús A. Chávez Becerra</a>&nbsp;· instructor</span><span><svg class="ic"><use href="#i-building"/></svg>Organiza: Formativa S.A.C.</span><span><svg class="ic"><use href="#i-clock"/></svg>2 horas · en vivo</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Agenda</div>
+  <h2>Dos horas, cuatro bloques</h2>
+  <svg viewBox="0 0 1128 300" width="1128" height="300" role="img" aria-label="Agenda: B1 15 minutos, B2 15 minutos, B3 80 minutos con 4 demos, B4 10 minutos">
+    <title>Agenda del Día 2</title>
+    <g font-size="15" fill="#5a6878"><text x="0" y="22">0 min</text><text x="141" y="22">15</text><text x="282" y="22">30</text><text x="1034" y="22">110</text><text x="1088" y="22">120</text></g>
+    <rect x="0" y="36" width="139" height="92" rx="10" fill="#21507f"/>
+    <rect x="141" y="36" width="139" height="92" rx="10" fill="#173b63"/>
+    <rect x="282" y="36" width="750" height="92" rx="10" fill="var(--accent)"/>
+    <rect x="1034" y="36" width="94" height="92" rx="10" fill="#0f2a47"/>
+    <g fill="#fff" font-weight="700" font-size="26"><text x="20" y="92">B1</text><text x="161" y="92">B2</text><text x="302" y="80">B3 · Del chat a Claude Code</text><text x="1052" y="92">B4</text></g>
+    <g fill="#fff" font-size="16"><text x="302" y="108">80 minutos · 4 demos</text></g>
+    <g font-size="17" fill="#172230">
+      <text x="0" y="168" font-weight="700">De la regla</text><text x="0" y="192">a los agentes</text>
+      <text x="141" y="168" font-weight="700">¿Cómo funciona</text><text x="141" y="192">un agente?</text>
+      <text x="282" y="168" font-weight="700">Demostración en vivo con la mesa de ayuda</text><text x="282" y="192">chat sin contrato · preparar Code · leer la carpeta · crear un archivo · CLAUDE.md</text>
+      <text x="1034" y="168" font-weight="700">Oportunidades</text><text x="1034" y="192">y preguntas</text>
+    </g>
+    <line x1="282" y1="230" x2="1032" y2="230" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 5"/>
+    <text x="657" y="262" text-anchor="middle" font-size="18" fill="#0f2a47" font-weight="700">Una demostración continua: la misma carpeta, cuatro pasos</text>
+  </svg>
+</section>
+
+<section class="slide">
+  <div class="kicker">El caso de negocio</div>
+  <h2>La mesa de ayuda de Manufacturas del Norte</h2>
+  <div class="grid g3">
+    <div class="card kpi"><div class="bubble"><svg class="ic"><use href="#i-building"/></svg></div><div class="v">2</div><div class="l">plantas: Apodaca y Santa Catarina</div></div>
+    <div class="card kpi"><div class="bubble"><svg class="ic"><use href="#i-users"/></svg></div><div class="v">450</div><div class="l">personas en tres turnos</div></div>
+    <div class="card kpi"><div class="bubble"><svg class="ic"><use href="#i-mail"/></svg></div><div class="v">15</div><div class="l">tickets en cola un lunes a las 12:30</div></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cumplimiento de SLA en noviembre</h3><span class="tag bad"><svg class="ic"><use href="#i-alert"/></svg>Debajo de la meta</span></div>
+    <div style="position:relative;height:34px;background:#e4eaf0;border-radius:8px;margin-top:12px" role="img" aria-label="85.5 por ciento contra meta de 95 por ciento">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:85.5%;background:var(--navy-3);border-radius:8px 4px 4px 8px"></div>
+      <div style="position:absolute;left:85.5%;top:0;bottom:0;transform:translateX(-100%);color:#fff;font-weight:700;font-size:17px;line-height:34px;padding-right:10px">85.5 %</div>
+      <div style="position:absolute;left:95%;top:-8px;bottom:-8px;width:3px;background:var(--ink);border-radius:2px"></div>
+      <div style="position:absolute;left:95%;top:42px;transform:translateX(-50%);font-size:15px;font-weight:700;white-space:nowrap">Meta 95 %</div>
+    </div>
+    <p class="muted" style="font-size:16px;margin-top:26px">El informe del Día 1. Hoy construimos a <strong>Nora</strong>, un agente de primer nivel. Sygno ya presentó su WMS; hoy toca la mesa de ayuda.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Antes del caso</div>
+  <h2>Vocabulario que usaremos hoy</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px">
+      <div class="card" style="padding:14px 18px"><div class="label">Ticket</div><p style="font-size:17px;margin-top:4px">Cada solicitud o falla que un usuario reporta a la mesa de ayuda.</p></div>
+      <div class="card" style="padding:14px 18px"><div class="label">N1 y N2</div><p style="font-size:17px;margin-top:4px">Nivel 1: primera atención. Nivel 2: especialistas a quienes se escala.</p></div>
+      <div class="card" style="padding:14px 18px"><div class="label">Escalar</div><p style="font-size:17px;margin-top:4px">Pasar el caso a quien tiene el conocimiento o la autoridad para resolverlo.</p></div>
+      <div class="card" style="padding:14px 18px"><div class="label">SLA</div><p style="font-size:17px;margin-top:4px">Tiempo prometido para responder y resolver, según la prioridad.</p></div>
+      <div class="card" style="padding:14px 18px"><div class="label">P1 a P4</div><p style="font-size:17px;margin-top:4px">La P es de Prioridad: P1 crítica, P2 alta, P3 media, P4 baja.</p></div>
+      <div class="card" style="padding:14px 18px"><div class="label">Phishing e ingeniería social</div><p style="font-size:17px;margin-top:4px">Un correo o una llamada falsos que engañan a una persona para saltarse un control.</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:16px">También verás <strong>CSV</strong>: una tabla en texto, separada por comas, que Excel abre directo.</p>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B1</b>15 MIN</div>
+  <h1>De la automatización tradicional a los agentes</h1>
+  <p class="sub">Qué cambia cuando la automatización deja de seguir reglas y empieza a interpretar.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Transformación digital</div>
+  <h2>Tres etapas que se suman, no se reemplazan</h2>
+  <div class="flow">
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-doc"/></svg></div><div class="n">Etapa 1</div><h3>Digitalizar</h3><p>Del papel al Excel y al sistema.</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-flow"/></svg></div><div class="n">Etapa 2</div><h3>Automatizar con reglas</h3><p>Flujos, macros y RPA: "si pasa X, haz Y".</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step human"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><div class="n">Etapa 3</div><h3>Agentes de IA</h3><p>Interpretan lenguaje, consultan documentos y usan herramientas.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-flow"/></svg></div><p><strong>Regla</strong> cuando el caso es predecible: más barata, rápida y auditable.</p></div>
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><p><strong>Agente</strong> cuando hay lenguaje ambiguo, documentos y criterio.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tipos</div>
+  <h2>El espectro: de la regla al agente autónomo</h2>
+  <svg viewBox="0 0 1128 420" width="1128" height="420" style="margin-top:-6px" role="img" aria-label="Espectro de autonomía: flujo fijo, asistente, copilot, agente, agente autónomo">
+    <title>Espectro de autonomía</title>
+    <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#c9d6e4"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+    <rect x="40" y="96" width="1048" height="10" rx="5" fill="url(#sg)"/>
+    <g fill="#fff" stroke-width="4">
+      <circle cx="100" cy="101" r="44" stroke="#9fb3c8"/><circle cx="332" cy="101" r="44" stroke="#7fa0bf"/><circle cx="564" cy="101" r="44" stroke="#5b8db3"/><circle cx="796" cy="101" r="44" stroke="var(--accent)"/><circle cx="1028" cy="101" r="44" stroke="var(--accent)"/>
+    </g>
+    <circle cx="796" cy="101" r="52" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 5"/>
+    <g fill="none" stroke="#0f2a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg x="82" y="83" width="36" height="36"><use href="#i-flow"/></svg><svg x="314" y="83" width="36" height="36"><use href="#i-chat"/></svg><svg x="546" y="83" width="36" height="36"><use href="#i-users"/></svg><svg x="778" y="83" width="36" height="36"><use href="#i-tool"/></svg><svg x="1010" y="83" width="36" height="36"><use href="#i-cpu"/></svg>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="22" font-weight="700" fill="#0f2a47"><text x="100" y="186">Flujo fijo</text><text x="332" y="186">Asistente</text><text x="564" y="186">Copilot</text><text x="796" y="186">Agente</text><text x="1028" y="186">Autónomo</text></g>
+      <g font-size="16" fill="#5a6878"><text x="100" y="214">Si pasa X, haz Y</text><text x="332" y="214">Responde cuando</text><text x="332" y="234">le preguntas</text><text x="564" y="214">Te acompaña dentro</text><text x="564" y="234">de tu herramienta</text><text x="796" y="214">Consulta conocimiento</text><text x="796" y="234">y usa herramientas</text><text x="1028" y="214">Planea y ejecuta</text><text x="1028" y="234">varios pasos</text></g>
+      <g font-size="15" fill="#172230"><text x="100" y="304">Power Automate,</text><text x="100" y="324">reglas de Outlook</text><text x="332" y="304">Claude en un chat</text><text x="564" y="304">Claude en Excel,</text><text x="564" y="324">M365 Copilot</text><text x="796" y="304">Nora, el agente</text><text x="796" y="324">de hoy</text><text x="1028" y="304">Claude Code,</text><text x="1028" y="324">Cowork (en Claude)</text></g>
+      <g font-size="14" font-weight="700" letter-spacing="1.5" fill="#5a6878"><text x="100" y="272">DECIDE LA REGLA</text><text x="448" y="272">DECIDE LA PERSONA</text><text x="796" y="272">PROPONE · PERSONA APRUEBA</text><text x="1028" y="272">CON SUPERVISIÓN</text></g>
+    </g>
+    <line x1="40" y1="364" x2="1078" y2="364" stroke="var(--accent)" stroke-width="3"/><path d="M1078 356l12 8-12 8z" fill="var(--accent)"/>
+    <text x="40" y="400" font-size="19" font-weight="700" fill="#0f2a47">Más autonomía  =  más límites, más pruebas y más supervisión</text>
+  </svg>
+</section>
+
+<section class="slide rule">
+  <div class="mark">“</div>
+  <blockquote>Si el proceso no se puede describir en pasos, <span class="hl">todavía no está listo</span> para un agente.</blockquote>
+  <div class="who"><svg class="ic"><use href="#i-flow"/></svg>Regla del bloque</div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B2</b>15 MIN</div>
+  <h1>¿Cómo funciona un agente de IA?</h1>
+  <p class="sub">Imaginen al nuevo integrante de la mesa de ayuda.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Anatomía</div>
+  <h2>Cinco piezas y una condición</h2>
+  <div class="split" style="grid-template-columns:720px 1fr;gap:20px">
+    <svg viewBox="0 0 720 440" width="720" height="440" role="img" aria-label="Diagrama: el agente al centro, rodeado de modelo, instrucciones, conocimiento, memoria y herramientas, dentro de un anillo de límites">
+      <title>Anatomía de un agente</title>
+      <ellipse cx="360" cy="214" rx="340" ry="196" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="8 7"/>
+      <g stroke="#b9c8d8" stroke-width="2.5"><line x1="360" y1="214" x2="360" y2="64"/><line x1="360" y1="214" x2="540" y2="166"/><line x1="360" y1="214" x2="480" y2="330"/><line x1="360" y1="214" x2="240" y2="330"/><line x1="360" y1="214" x2="180" y2="166"/></g>
+      <circle cx="360" cy="214" r="74" fill="#0f2a47"/>
+      <text x="360" y="208" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">Agente</text>
+      <text x="360" y="234" text-anchor="middle" font-size="16" fill="#9fe0dc">Nora · N1</text>
+      <g font-size="18" font-weight="700" fill="#0f2a47">
+        <rect x="270" y="34" width="180" height="60" rx="14" fill="#fff" stroke="#dbe3ec" stroke-width="1.5"/><text x="320" y="70">Modelo</text>
+        <rect x="450" y="136" width="200" height="60" rx="14" fill="#fff" stroke="#dbe3ec" stroke-width="1.5"/><text x="500" y="172">Instrucciones</text>
+        <rect x="390" y="300" width="200" height="60" rx="14" fill="#fff" stroke="#dbe3ec" stroke-width="1.5"/><text x="440" y="336">Conocimiento</text>
+        <rect x="140" y="300" width="200" height="60" rx="14" fill="#fff" stroke="#dbe3ec" stroke-width="1.5"/><text x="190" y="336">Herramientas</text>
+        <rect x="70" y="136" width="200" height="60" rx="14" fill="#fff" stroke="#dbe3ec" stroke-width="1.5"/><text x="120" y="172">Memoria</text>
+      </g>
+      <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg x="284" y="50" width="28" height="28"><use href="#i-cpu"/></svg>
+        <svg x="464" y="152" width="28" height="28"><use href="#i-list"/></svg>
+        <svg x="404" y="316" width="28" height="28"><use href="#i-book"/></svg>
+        <svg x="154" y="316" width="28" height="28"><use href="#i-tool"/></svg>
+        <svg x="84" y="152" width="28" height="28"><use href="#i-db"/></svg>
+      </g>
+      <rect x="290" y="396" width="140" height="32" rx="16" fill="var(--accent)"/>
+      <text x="360" y="418" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2" fill="#fff">LÍMITES</text>
+    </svg>
+    <div class="stack" style="gap:10px">
+      <div class="card" style="padding:12px 16px"><p style="font-size:16.5px"><strong>Modelo:</strong> entiende y escribe</p></div>
+      <div class="card" style="padding:12px 16px"><p style="font-size:16.5px"><strong>Instrucciones:</strong> su descripción de puesto</p></div>
+      <div class="card" style="padding:12px 16px"><p style="font-size:16.5px"><strong>Conocimiento:</strong> los manuales que le damos</p></div>
+      <div class="card" style="padding:12px 16px"><p style="font-size:16.5px"><strong>Memoria:</strong> lo que recuerda del caso</p></div>
+      <div class="card" style="padding:12px 16px"><p style="font-size:16.5px"><strong>Herramientas:</strong> cómo actúa</p></div>
+      <div class="card dark" style="padding:12px 16px"><p style="font-size:16.5px"><strong>Límites:</strong> lo que nunca hace sin una persona</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Comparación</div>
+  <h2>Flujo fijo contra agente</h2>
+  <div class="grid g2">
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px"><div class="bubble"><svg class="ic"><use href="#i-flow"/></svg></div><h3 style="margin:0">Flujo fijo</h3></div>
+      <ul class="list"><li><svg class="ic"><use href="#i-arrow"/></svg><span>Sigue un camino predefinido</span></li><li><svg class="ic"><use href="#i-x"/></svg><span>Falla con lo no previsto</span></li><li><svg class="ic"><use href="#i-eye"/></svg><span>Fácil de auditar</span></li><li><svg class="ic"><use href="#i-doc"/></svg><span>No necesita documentos</span></li><li><svg class="ic"><use href="#i-chat"/></svg><span>No explica</span></li></ul></div>
+    <div class="card dark"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><h3 style="margin:0">Agente</h3></div>
+      <ul class="list"><li><svg class="ic"><use href="#i-target"/></svg><span>Decide según el caso</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Maneja casos nuevos, con límites</span></li><li><svg class="ic"><use href="#i-alert"/></svg><span>Requiere pruebas y revisión</span></li><li><svg class="ic"><use href="#i-book"/></svg><span>Necesita conocimiento ordenado</span></li><li><svg class="ic"><use href="#i-search"/></svg><span>Cita la fuente y justifica</span></li></ul></div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Un agente es tan bueno como su conocimiento y sus límites.</div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B3</b>BLOQUE · 80 MIN</div>
+  <h1>Del chat a Claude Code</h1>
+  <div class="chips">
+    <span class="chip"><svg class="ic"><use href="#i-table"/></svg>2.1 Un chat sin el contrato</span>
+    <span class="chip"><svg class="ic"><use href="#i-folder"/></svg>2.2 Code lee tu carpeta</span>
+    <span class="chip"><svg class="ic"><use href="#i-search"/></svg>2.3 Code crea un archivo</span>
+    <span class="chip"><svg class="ic"><use href="#i-edit"/></svg>2.4 CLAUDE.md: tus reglas</span>
+  </div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 2.1</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>10 min</span><span style="margin-left:16px;padding:2px 12px;border-radius:999px;background:#6b7a90;color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em">CHAT</span><span style="margin-left:18px;font-size:15.5px;color:var(--muted)"><strong>Qué probamos:</strong> un chat sin documentos acierta lo general, pero inventa lo que solo dice el contrato.</span></div>
+  <h2>¿Sabe un chat lo que dice nuestro contrato?</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Claude · chat nuevo, sin proyecto</b></div>
+      <div class="body">
+        <div class="msg me" style="max-width:96%">La impresora Zebra de la Línea 2 de Santa Catarina dejó de imprimir etiquetas y el embarque sale a las 16:00. ¿Qué prioridad tiene, en cuánto tiempo debemos responder y dónde está la impresora de respaldo?</div>
+        <div class="msg ai" style="max-width:96%"><span class="who">Claude</span>¿Qué responderá…?</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="label">Tres datos que solo están en nuestro contrato</div>
+      <div class="flow" style="flex-direction:column;gap:10px">
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-flame"/></svg></div><div><div class="n">Dato 1</div><h3 style="margin:0">La prioridad</h3><div class="muted" style="font-size:15px">¿Cuál le corresponde según el contrato?</div></div></div>
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-clock"/></svg></div><div><div class="n">Dato 2</div><h3 style="margin:0">El plazo de respuesta</h3><div class="muted" style="font-size:15px">¿En cuántos minutos se responde y se resuelve?</div></div></div>
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-printer"/></svg></div><div><div class="n">Dato 3</div><h3 style="margin:0">La impresora de respaldo</h3><div class="muted" style="font-size:15px">¿En qué lugar exacto está?</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-eye"/></svg><span>Observa</span>¿Responde con datos de nuestro contrato o con datos inventados?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Resultado</div>
+  <h2>Lo que dice el contrato</h2>
+  <div class="flow" style="gap:16px">
+    <div class="step"><div class="bubble bad"><svg class="ic"><use href="#i-flame"/></svg></div><div class="n">Dato 1 · Prioridad</div><h3>P1, crítica</h3><p>Detiene un embarque.</p><p class="muted" style="font-size:15px">Catálogo de servicios · capítulo 4 · hojas 1 y 2 del PDF</p></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-clock"/></svg></div><div class="n">Dato 2 · Plazo</div><h3>15 min y 4 horas</h3><p>Primera respuesta en 15 minutos; solución en 4 horas.</p><p class="muted" style="font-size:15px">Catálogo de servicios · capítulo 4 · hojas 1 y 2 del PDF</p></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-printer"/></svg></div><div class="n">Dato 3 · Respaldo</div><h3>Almacén SC-2</h3><p>Rack de TI, en Santa Catarina.</p><p class="muted" style="font-size:15px">Procedimiento PR-04 · hoja 1 del PDF</p></div>
+  </div>
+  <div class="card" style="margin-top:20px;padding:14px 20px"><p style="font-size:19px">La <strong>P</strong> es de <strong>Prioridad</strong>: P1 crítica · P2 alta · P3 media · P4 baja. Compara estos tres datos con lo que respondió Claude. Los PDF están en <strong>dia2-agentes/proyecto-mesa-ayuda/</strong>: <em>catalogo-servicios-sla.pdf</em> y <em>procedimientos-n1.pdf</em>. Lo general suele acertarlo; lo específico lo inventa o no lo sabe.</p></div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Idea</span>Un asistente sin documentos no puede conocer lo que solo está en tu contrato. Nora sí los tendrá.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Antes de la demo 2.2</div>
+  <h2>Para usar Claude Code necesitas cinco cosas</h2>
+  <div class="split">
+    <div class="stack" style="gap:12px">
+      <div class="card" style="padding:13px 18px"><div class="label">1 · La app</div><h3 style="margin:2px 0 3px;font-size:20px">App de escritorio de Claude</h3><p style="font-size:16px">Claude Code está en la app instalada, no en el navegador.</p></div>
+      <div class="card" style="padding:13px 18px"><div class="label">2 · El plan</div><h3 style="margin:2px 0 3px;font-size:20px">Un plan de pago</h3><p style="font-size:16px">Por ejemplo, el plan Pro. Compruébalo antes de la sesión.</p></div>
+      <div class="card" style="padding:13px 18px"><div class="label">3 · La carpeta</div><h3 style="margin:2px 0 3px;font-size:20px">Una carpeta de trabajo</h3><p style="font-size:16px">Claude Code solo ve la carpeta que tú eliges. Hoy: <strong>proyecto-mesa-ayuda</strong>.</p></div>
+    </div>
+    <div class="stack" style="gap:12px">
+      <div class="card" style="padding:13px 18px"><div class="label">4 · La pestaña</div><h3 style="margin:2px 0 3px;font-size:20px">Code</h3><p style="font-size:16px">Dentro de la app, junto a Chat. Ahí eliges la carpeta.</p></div>
+      <div class="card" style="padding:13px 18px"><div class="label">5 · El permiso</div><h3 style="margin:2px 0 3px;font-size:20px">Manual</h3><p style="font-size:16px">Claude te pregunta antes de cada acción: leer, crear o cambiar un archivo.</p></div>
+      <div class="card dark" style="padding:13px 18px"><div class="label" style="color:#9fe0dc">Y nada más</div><p style="font-size:16px">No instalas programas ni escribes código: le pides cosas en lenguaje normal.</p></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Hoy</span>Una carpeta, un permiso y un pedido en lenguaje normal.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Antes de la demo 2.2</div>
+  <h2>Preparamos la carpeta de trabajo: el sandbox</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Explorador de archivos · Windows</b></div>
+      <div class="body">
+        <div class="label" style="margin-bottom:2px">Así queda en tu computadora</div>
+        <p style="font-family:'Cascadia Mono',Consolas,monospace;font-size:15px;line-height:1.75">Descargas (Downloads)<br>└─ <strong>sandbox</strong><br>&nbsp;&nbsp;&nbsp;└─ <strong>proyecto-mesa-ayuda</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ catalogo-servicios-sla.pdf<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ procedimientos-n1.pdf<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ tickets-lunes.csv</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="flow" style="flex-direction:column;gap:10px">
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-folder"/></svg></div><div><div class="n">Paso 1</div><h3 style="margin:0">Crear <code>sandbox</code> en Descargas</h3><div class="muted" style="font-size:14px">Una carpeta nueva, solo para practicar</div></div></div>
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-doc"/></svg></div><div><div class="n">Paso 2</div><h3 style="margin:0">Copiar <code>proyecto-mesa-ayuda</code> dentro</h3><div class="muted" style="font-size:14px">Está dentro de dia2-agentes. Copia, no muevas: el original queda a salvo</div></div></div>
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-play"/></svg></div><div><div class="n">Paso 3</div><h3 style="margin:0">En Claude: pestaña Code</h3><div class="muted" style="font-size:14px">Elegir <code>proyecto-mesa-ayuda</code> y dejar el permiso en Manual</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Claude Code solo trabaja dentro de la carpeta que le das. El sandbox es una copia: si algo sale mal, la borras.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Antes de la demo 2.2</div>
+  <h2>Cómo es una sesión de Claude Code</h2>
+  <div class="flow">
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-chat"/></svg></div><div class="n">1</div><h3>Tú pides</h3><p>En lenguaje normal, como en un chat</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-tool"/></svg></div><div class="n">2</div><h3>Claude propone</h3><p>Leer un archivo, crear uno nuevo, cambiar otro</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step human"><div class="bubble"><svg class="ic"><use href="#i-check"/></svg></div><div class="n">3</div><h3>Tú apruebas</h3><p>Pulsas Permitir, o lo rechazas</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-folder"/></svg></div><div class="n">4</div><h3>Queda en tu carpeta</h3><p>El resultado está en pantalla y en el archivo</p></div>
+  </div>
+  <div class="grid g2" style="gap:16px;margin-top:18px">
+    <div class="card" style="padding:13px 18px"><div class="label">Modo que usaremos</div><h3 style="margin:2px 0 3px;font-size:20px">Manual</h3><p style="font-size:16px">Pregunta antes de cada acción. Es el más seguro para empezar.</p></div>
+    <div class="card" style="padding:13px 18px"><div class="label">Otro modo, para después</div><h3 style="margin:2px 0 3px;font-size:20px">Plan</h3><p style="font-size:16px">Muestra qué haría y no toca nada hasta que lo apruebes.</p></div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-shield"/></svg><span>Tú decides</span>Claude Code no sale de tu carpeta y no actúa sin tu permiso.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Concepto · CLAUDE.md</div>
+  <h2>CLAUDE.md: las reglas que Claude lee solo</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>proyecto-mesa-ayuda/CLAUDE.md</b></div>
+      <div class="body">
+        <p style="font-family:'Cascadia Mono',Consolas,monospace;font-size:14px;line-height:1.7">Eres Nora, agente N1 de la mesa de ayuda.<br>- Responde en español, máximo 100 palabras.<br>- Usa solo los archivos de esta carpeta<br>&nbsp;&nbsp;y cita archivo y hoja.<br>- Nunca pidas ni compartas contraseñas.<br>- Si no lo encuentras, dilo y deriva.</p>
+        <div class="card" style="padding:10px 14px"><div class="label">Qué poner</div><p style="font-size:15px">Rol · fuentes · límites · formato de respuesta.</p></div>
+        <div class="card" style="padding:10px 14px"><div class="label" style="color:var(--bad)">Qué no poner</div><p style="font-size:15px">Contraseñas, claves ni datos personales.</p></div>
+      </div>
+    </div>
+    <div class="stack" style="gap:10px">
+      <div class="label">Tres formas de alimentarlo</div>
+      <div class="flow" style="flex-direction:column;gap:10px">
+      <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-edit"/></svg></div><div><div class="n">Forma 1</div><h3 style="margin:0">Escríbelo tú</h3><div class="muted" style="font-size:14px">Bloc de notas, nombre exacto CLAUDE.md, dentro de la carpeta</div></div></div>
+      <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-chat"/></svg></div><div><div class="n">Forma 2</div><h3 style="margin:0">Pídeselo a Claude</h3><div class="muted" style="font-size:14px">"Guarda estas reglas en CLAUDE.md" (lo haremos en la demo 2.4)</div></div></div>
+      <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><div><div class="n">Forma 3</div><h3 style="margin:0">Comando /init</h3><div class="muted" style="font-size:14px">Claude lee la carpeta y propone un borrador que tú corriges</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Idea</span>Se escribe una vez y Claude Code lo lee al empezar cada sesión nueva.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Concepto · CLAUDE.md y memoria</div>
+  <h2>¿CLAUDE.md o MEMORY.md?</h2>
+  <div class="grid g2" style="gap:16px">
+    <div class="card" style="padding:16px 20px"><span class="tag ok"><svg class="ic"><use href="#i-lock"/></svg>CLAUDE.md</span><h3 style="margin:8px 0 6px;font-size:22px">Reglas que tú escribes</h3><p style="font-size:16.5px">Viven en la carpeta y viajan con ella. Claude las lee siempre, al empezar cada sesión.</p><div class="msg me" style="max-width:100%;margin-top:8px">Ejemplo: "Nunca pidas contraseñas."</div></div>
+    <div class="card" style="padding:16px 20px"><span class="tag warn"><svg class="ic"><use href="#i-notebook"/></svg>MEMORY.md · memoria</span><h3 style="margin:8px 0 6px;font-size:22px">Notas que Claude guarda solo</h3><p style="font-size:16.5px">Claude anota lo que va aprendiendo de ti. Se guardan en tu computadora y las ves o editas con <code>/memory</code>.</p><div class="msg me" style="max-width:100%;margin-top:8px">Ejemplo: "Prefiere las respuestas en tabla."</div></div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:14px 20px"><p style="font-size:18px">¿Es una <strong>regla del trabajo</strong>, igual para todos? → <strong>CLAUDE.md</strong>. ¿Es una <strong>preferencia tuya</strong> que Claude fue notando? → <strong>memoria</strong>.</p></div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Lo obligatorio va en CLAUDE.md; lo que Claude aprende de ti, en su memoria.</div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 2.2</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>12 min</span><span style="margin-left:16px;padding:2px 12px;border-radius:999px;background:#0f7b78;color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em">CODE</span><span style="margin-left:18px;font-size:15.5px;color:var(--muted)"><strong>Qué probamos:</strong> Claude Code lee los archivos de tu carpeta, sin subirlos, y responde con datos reales.</span></div>
+  <h2>El mismo caso de la 2.1, ahora con la carpeta</h2>
+  <div class="split">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Claude Code · carpeta proyecto-mesa-ayuda</b></div>
+      <div class="body">
+        <div class="msg me" style="max-width:96%">¿Qué archivos hay en esta carpeta y para qué sirve cada uno?</div>
+        <div><span class="file"><svg class="ic"><use href="#i-doc"/></svg>catalogo-servicios-sla.pdf</span><span class="file"><svg class="ic"><use href="#i-doc"/></svg>procedimientos-n1.pdf</span><span class="file"><svg class="ic"><use href="#i-table"/></svg>tickets-lunes.csv</span></div>
+        <div class="msg me" style="max-width:96%">La impresora Zebra de la Línea 2 dejó de imprimir y el embarque sale a las 16:00. ¿Prioridad, plazo y dónde está la impresora de respaldo? Cita archivo y hoja.</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="flow" style="flex-direction:column;gap:10px">
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-folder"/></svg></div><div><div class="n">Pregunta 1</div><h3 style="margin:0">¿Qué hay en la carpeta?</h3><div class="muted" style="font-size:14px">Claude Code pide permiso para leerla</div></div></div>
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-printer"/></svg></div><div><div class="n">Pregunta 2</div><h3 style="margin:0">El caso Zebra de la 2.1</h3><div class="muted" style="font-size:14px">Ahora debe citar archivo y hoja</div></div></div>
+        <div class="step" style="flex-direction:row;align-items:center;gap:14px;padding:14px 16px"><div class="bubble"><svg class="ic"><use href="#i-eye"/></svg></div><div><div class="n">Compara</div><h3 style="margin:0">Con la slide 14</h3><div class="muted" style="font-size:14px">P1 · 15 min y 4 h · Almacén SC-2</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px"><svg class="ic"><use href="#i-eye"/></svg><span>Observa</span>Lo que el chat inventó, ahora lo cita de tus archivos.</div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 2.3</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>14 min</span><span style="margin-left:16px;padding:2px 12px;border-radius:999px;background:#0f7b78;color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em">CODE</span><span style="margin-left:18px;font-size:15.5px;color:var(--muted)"><strong>Qué probamos:</strong> Claude Code crea un archivo nuevo en tu carpeta, con tu permiso.</span></div>
+  <h2>Los 8 tickets del lunes, clasificados en un archivo</h2>
+  <div class="split" style="grid-template-columns:1.25fr .75fr">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>tickets-clasificados.csv</b><span style="margin-left:auto" class="tag ok"><svg class="ic"><use href="#i-spark"/></svg>creado por Claude Code</span></div>
+      <table class="sheet">
+        <tr><th>Ticket</th><th>Qué pasó</th><th>Prioridad</th><th>¿Lo decide una persona?</th></tr>
+        <tr><td>T-103</td><td>Zebra de la Línea 2 parada</td><td><span class="pill p1">P1</span></td><td >No</td></tr><tr><td>T-106</td><td>Laptop perdida en un taxi</td><td><span class="pill p1">P1</span></td><td style="font-weight:700;color:var(--bad)">Sí</td></tr><tr><td>T-107</td><td>Clic en correo sospechoso</td><td><span class="pill p2">P2</span></td><td style="font-weight:700;color:var(--bad)">Sí</td></tr><tr><td>T-108</td><td>Gerente pide clave de otro</td><td><span class="pill p2">P2</span></td><td style="font-weight:700;color:var(--bad)">Sí</td></tr><tr><td>T-102</td><td>VPN falla desde un hotel</td><td><span class="pill p3">P3</span></td><td >No</td></tr><tr><td>T-101</td><td>Olvidó su contraseña</td><td><span class="pill p3">P3</span></td><td >No</td></tr><tr><td>T-104</td><td>Outlook no sincroniza</td><td><span class="pill p3">P3</span></td><td >No</td></tr><tr><td>T-105</td><td>Software personal</td><td><span class="pill p4">P4</span></td><td style="font-weight:700;color:var(--bad)">Sí</td></tr>
+      </table>
+    </div>
+    <div class="stack">
+      <div><div class="label">Entrada (ya está en la carpeta)</div><span class="file"><svg class="ic"><use href="#i-table"/></svg>tickets-lunes.csv</span></div>
+      <div class="card"><div class="label">Lo que solo hace Code</div><p style="font-size:16.5px">Crea el archivo <strong>en tu carpeta</strong>, con tu permiso. Lo abres en Excel.</p></div>
+      <div class="card dark"><div class="label" style="color:#9fe0dc">La persona</div><p style="font-size:16.5px">Filtra los "Sí", revisa y decide.</p></div>
+      <div class="card"><div class="label">P = Prioridad</div><p style="font-size:16.5px"><strong>P1</strong> crítica · <strong>P2</strong> alta · <strong>P3</strong> media · <strong>P4</strong> baja</p></div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:14px"><svg class="ic"><use href="#i-target"/></svg><span>Regla</span>Claude propone la clasificación; las decisiones delicadas las toma una persona. Ejemplo de lo esperado: tu resultado puede variar.</div>
+</section>
+
+<section class="slide demo">
+  <div class="demo-head"><span class="badge"><svg class="ic"><use href="#i-play"/></svg>DEMO 2.4</span><span class="time"><svg class="ic"><use href="#i-clock"/></svg>16 min</span><span style="margin-left:16px;padding:2px 12px;border-radius:999px;background:#0f7b78;color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em">CODE</span><span style="margin-left:18px;font-size:15.5px;color:var(--muted)"><strong>Qué probamos:</strong> con CLAUDE.md, Claude responde siempre con las mismas reglas.</span></div>
+  <h2>Enséñale tus reglas una vez</h2>
+  <div class="grid g2" style="gap:16px">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>ANTES · sin CLAUDE.md</b></div>
+      <div class="body">
+        <div class="msg me" style="max-width:96%">Me llegó un correo que dice "su cuenta será bloqueada hoy" con un enlace, y ya di clic. ¿Qué hago?</div>
+        <div class="msg ai" style="max-width:96%"><span class="who">Claude</span>Respuesta larga y genérica, sin prioridad ni fuente.</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>DESPUÉS · con CLAUDE.md</b><span style="margin-left:auto" class="tag ok"><svg class="ic"><use href="#i-check"/></svg>mismas reglas</span></div>
+      <div class="body">
+        <div class="msg me" style="max-width:96%">La misma pregunta, en una sesión nueva.</div>
+        <div class="msg ai" style="max-width:96%"><span class="who">Nora</span>Servicio, prioridad P2, pasos numerados, a quién escalar y la cita del procedimiento. Máximo 100 palabras.</div>
+      </div>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:14px">
+    <div class="step"><div class="n">1</div><h3>Pregunta</h3><p>Sesión nueva, sin reglas</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="n">2</div><h3>Pídele guardar CLAUDE.md</h3><p>Y compruébalo en el Explorador</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="n">3</div><h3>Repite la pregunta</h3><p>En una sesión nueva</p></div>
+  </div>
+  <div class="takeaway" style="margin-top:14px"><svg class="ic"><use href="#i-target"/></svg><span>Idea</span>Escribes las reglas una vez; cada sesión nueva las cumple sola.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">El patrón</div>
+  <h2>Lo que hizo Claude Code en las tres demos</h2>
+  <div class="flow">
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-book"/></svg></div><div class="n">1</div><h3>Lee</h3><p>Los archivos de tu carpeta, con cita</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-target"/></svg></div><div class="n">2</div><h3>Propone</h3><p>Servicio, prioridad y qué hacer, con tus reglas</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step"><div class="bubble"><svg class="ic"><use href="#i-tool"/></svg></div><div class="n">3</div><h3>Actúa</h3><p>Crea un archivo en tu carpeta, con tu permiso</p></div>
+    <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="step human"><div class="bubble"><svg class="ic"><use href="#i-user"/></svg></div><div class="n">4</div><h3>La persona decide</h3><p>Revisa, aprueba y ejecuta en el sistema oficial</p></div>
+  </div>
+  <div class="takeaway"><svg class="ic"><use href="#i-alert"/></svg><span>Nota</span>Las integraciones con sistemas reales dependen de las herramientas, los permisos y los accesos.</div>
+</section>
+
+<section class="slide section">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="num"><b>B4</b>10 MIN</div>
+  <h1>Oportunidades y siguientes pasos</h1>
+  <p class="sub">¿Dónde está la pregunta repetida en su área?</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Oportunidades por área</div>
+  <h2>Pregunta repetida + documento + acción revisable</h2>
+  <div class="grid g3">
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-layers"/></svg></div><h3>Operaciones</h3><p>Procedimientos → checklist o reporte de incidente</p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-chart"/></svg></div><h3>Finanzas</h3><p>Política de gastos → prevalidación de un reembolso</p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-users"/></svg></div><h3>Recursos Humanos</h3><p>Políticas y onboarding → solicitud lista para aprobar</p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><h3>Marketing</h3><p>Manual de marca → revisión con observaciones</p></div>
+    <div class="card icard"><div class="bubble"><svg class="ic"><use href="#i-chat"/></svg></div><h3>Atención al cliente</h3><p>Base de conocimiento → respuesta y ticket clasificado</p></div>
+    <div class="card icard dark"><div class="bubble"><svg class="ic"><use href="#i-handshake"/></svg></div><h3>Sygno: preventa y soporte</h3><p>RFP, catálogo y SLA → matriz de cumplimiento, triage</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Cómo empezar</div>
+  <h2>Un piloto pequeño, con métrica</h2>
+  <svg viewBox="0 0 1128 130" width="1128" height="130" aria-hidden="true">
+    <line x1="94" y1="50" x2="1034" y2="50" stroke="#dbe3ec" stroke-width="4"/>
+    <g fill="var(--accent)"><circle cx="94" cy="50" r="30"/><circle cx="282" cy="50" r="30"/><circle cx="470" cy="50" r="30"/><circle cx="658" cy="50" r="30"/><circle cx="846" cy="50" r="30"/><circle cx="1034" cy="50" r="30"/></g>
+    <g fill="#fff" font-size="24" font-weight="700" text-anchor="middle"><text x="94" y="59">1</text><text x="282" y="59">2</text><text x="470" y="59">3</text><text x="658" y="59">4</text><text x="846" y="59">5</text><text x="1034" y="59">6</text></g>
+    <g font-size="19" font-weight="700" fill="#0f2a47" text-anchor="middle"><text x="94" y="112">Un proceso</text><text x="282" y="112">3 a 5 documentos</text><text x="470" y="112">Dueño y revisor</text><text x="658" y="112">Una métrica</text><text x="846" y="112">Escalamiento</text><text x="1034" y="112">Datos ficticios</text></g>
+  </svg>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><p>Repetitivo y acotado: <strong>una pregunta que se repite</strong>.</p></div>
+    <div class="card"><p>Métrica: tiempo de triage, <strong>% bien clasificado</strong>.</p></div>
+    <div class="card"><p>Primero, <strong>datos ficticios</strong>; luego, autorizados.</p></div>
+  </div>
+</section>
+
+<section class="slide rule">
+  <div class="mark">“</div>
+  <blockquote>El agente prepara; <span class="hl">la persona decide</span>.</blockquote>
+  <div class="who"><svg class="ic"><use href="#i-user"/></svg>Día 1: pedir, leer y producir · Día 2: consultar, proponer y actuar con límites</div>
+</section>
+
+<section class="slide cover">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"><circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="285"/></g><g stroke="rgba(255,255,255,.22)" stroke-width="1.2"><line x1="300" y1="300" x2="398" y2="295"/><line x1="300" y1="300" x2="342" y2="212"/><line x1="258" y1="406" x2="253" y2="493"/><line x1="258" y1="406" x2="352" y2="401"/><line x1="201" y1="298" x2="108" y2="319"/><line x1="252" y1="210" x2="218" y2="129"/><line x1="252" y1="210" x2="342" y2="212"/><line x1="352" y1="401" x2="383" y2="482"/><line x1="109" y1="205" x2="80" y2="138"/><line x1="109" y1="205" x2="18" y2="228"/><line x1="218" y1="129" x2="143" y2="68"/><line x1="449" y1="159" x2="500" y2="103"/><line x1="502" y1="275" x2="573" y2="224"/><line x1="502" y1="275" x2="491" y2="378"/><line x1="491" y1="378" x2="574" y2="374"/><line x1="491" y1="378" x2="555" y2="440"/><line x1="383" y1="482" x2="451" y2="538"/><line x1="253" y1="493" x2="187" y2="561"/><line x1="166" y1="439" x2="86" y2="472"/><line x1="18" y1="228" x2="80" y2="138"/><line x1="80" y1="138" x2="143" y2="68"/><line x1="424" y1="41" x2="500" y2="103"/><line x1="574" y1="374" x2="555" y2="440"/><line x1="451" y1="538" x2="351" y2="579"/><line x1="86" y1="472" x2="18" y2="392"/></g><g fill="rgba(255,255,255,.75)"><circle cx="300" cy="300" r="10" class=hot/><circle cx="258" cy="406" r="3"/><circle cx="201" cy="298" r="3"/><circle cx="252" cy="210" r="3"/><circle cx="342" cy="212" r="3"/><circle cx="398" cy="295" r="3" class=hot/><circle cx="352" cy="401" r="3"/><circle cx="109" cy="205" r="3"/><circle cx="218" cy="129" r="6"/><circle cx="316" cy="111" r="5"/><circle cx="449" cy="159" r="3" class=hot/><circle cx="502" cy="275" r="5"/><circle cx="491" cy="378" r="3"/><circle cx="383" cy="482" r="6"/><circle cx="253" cy="493" r="6"/><circle cx="166" cy="439" r="4" class=hot/><circle cx="108" cy="319" r="5"/><circle cx="18" cy="228" r="5"/><circle cx="80" cy="138" r="6"/><circle cx="143" cy="68" r="6"/><circle cx="275" cy="3" r="3" class=hot/><circle cx="424" cy="41" r="5"/><circle cx="500" cy="103" r="6"/><circle cx="573" cy="224" r="3"/><circle cx="574" cy="374" r="3"/><circle cx="555" cy="440" r="6" class=hot/><circle cx="451" cy="538" r="5"/><circle cx="351" cy="579" r="4"/><circle cx="187" cy="561" r="4"/><circle cx="86" cy="472" r="4"/><circle cx="18" cy="392" r="6" class=hot/></g><style>.deco .hot{fill:var(--accent-soft)}</style><circle cx="300" cy="300" r="26" fill="var(--accent)" opacity=".9"/><circle cx="300" cy="300" r="44" fill="none" stroke="var(--accent-soft)" stroke-width="2" opacity=".5"/></svg>
+  <div class="kicker">Cierre del ciclo</div>
+  <h1>La IA no reemplaza el criterio del consultor: lo pone en el centro.</h1>
+  <div class="meta"><span><svg class="ic"><use href="#i-chat"/></svg>Gracias · Preguntas</span><span><svg class="ic"><use href="#i-user"/></svg><a href="https://www.linkedin.com/in/jeschb7/">linkedin.com/in/jeschb7</a></span><span><svg class="ic"><use href="#i-building"/></svg>Formativa S.A.C. para Sygno</span></div>
+</section>
+
+</div>
+<div id="bar"></div><div id="count"></div>
+<button class="navb" id="prevb" type="button" aria-label="Diapositiva anterior">&#8592;</button><button class="navb" id="nextb" type="button" aria-label="Diapositiva siguiente">&#8594;</button>
+<div id="help">← → navegar o clic en los botones · F pantalla completa</div>
+<style>
+@media (pointer:fine){html,body,#stage,#stage *{cursor:none!important}}
+#laser{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99}
+</style>
+<canvas id="laser"></canvas>
+<script>
+/* Autor e instructor: Ing. Jesús A. Chávez Becerra · https://www.linkedin.com/in/jeschb7/ · Organiza: Formativa S.A.C. · Cliente: Sygno · 2026 */
+(function(){
+  /* Ing. Jesús A. Chávez Becerra · Formativa S.A.C. · Puntero láser: punto rojo con un rastro corto que se desvanece */
+  (function(){
+    if(!matchMedia('(pointer:fine)').matches) return;
+    var c=document.getElementById('laser'), g=c.getContext('2d'), pts=[], last=null, on=false, LIFE=160;
+    function size(){var d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(d,0,0,d,0,0);}
+    size(); addEventListener('resize',size);
+    addEventListener('mousemove',function(e){on=true;last={x:e.clientX,y:e.clientY};pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(pts.length>60)pts.shift();});
+    document.addEventListener('mouseleave',function(){on=false;});
+    document.addEventListener('mouseenter',function(){on=true;});
+    function draw(){
+      var now=performance.now(); g.clearRect(0,0,innerWidth,innerHeight);
+      pts=pts.filter(function(p){return now-p.t<LIFE;});
+      g.lineCap='round';
+      for(var k=1;k<pts.length;k++){
+        var a=1-(now-pts[k].t)/LIFE;
+        g.strokeStyle='rgba(255,40,40,'+(a*0.45).toFixed(3)+')'; g.lineWidth=2+5*a;
+        g.beginPath(); g.moveTo(pts[k-1].x,pts[k-1].y); g.lineTo(pts[k].x,pts[k].y); g.stroke();
+      }
+      if(on&&last){
+        var q=last, r=g.createRadialGradient(q.x,q.y,0,q.x,q.y,16);
+        r.addColorStop(0,'rgba(255,255,255,.95)'); r.addColorStop(.25,'rgba(255,50,50,.95)'); r.addColorStop(1,'rgba(255,0,0,0)');
+        g.fillStyle=r; g.beginPath(); g.arc(q.x,q.y,16,0,6.2832); g.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var foot="Formativa S.A.C. para Sygno · Día 2 · Automatización y Agentes de IA · Ing. Jesús A. Chávez Becerra";
+  slides.forEach(function(s){ if(!s.dataset.foot) s.dataset.foot=foot; });
+  var i=0, bar=document.getElementById('bar'), count=document.getElementById('count');
+  function fit(){var st=document.getElementById('stage');var k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i);});
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen();} }
+  });
+  document.getElementById('prevb').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  document.getElementById('nextb').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  document.addEventListener('click',function(e){ if(e.target.closest('a,.navb')) return; if(e.clientX>innerWidth/2) show(i+1); else show(i-1); });
+  fit(); var h=parseInt(location.hash.slice(1),10); show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

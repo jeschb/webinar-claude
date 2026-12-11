@@ -1,0 +1,5 @@
+Lee tickets-lunes.csv y clasifica cada ticket con los documentos de esta carpeta.
+
+Crea un archivo nuevo llamado tickets-clasificados.csv con estas columnas: Ticket, Servicio, Prioridad (P1 a P4), Qué hacer (una frase, con el procedimiento PR-xx si existe) y ¿Lo decide una persona? (Sí/No). Ordénalo de P1 a P4. Guárdalo en UTF-8 con BOM y separado por comas, para que Excel lo abra directo.
+
+No modifiques tickets-lunes.csv. Al final dime en una línea cuántos tickets son P1.

@@ -1,0 +1,5 @@
+Soy parte del equipo de la mesa de ayuda de Manufacturas del Norte. La impresora Zebra de la Línea 2 de la planta Santa Catarina dejó de imprimir etiquetas y el embarque sale a las 16:00. Respóndeme tres cosas:
+
+1. Qué prioridad tiene (P1 a P4).
+2. En cuánto tiempo debemos dar la primera respuesta y resolverlo.
+3. Dónde está la impresora de respaldo.
