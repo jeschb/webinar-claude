@@ -19,7 +19,7 @@ En este repositorio dejo el material de los dos webinars que imparto para el equ
 | Carpeta | Sesión | Qué contiene |
 |---|---|---|
 | [`dia1-claude/`](dia1-claude/) | Día 1. Claude IA para el trabajo diario | Diapositivas, prompts y archivos de práctica |
-| `dia2-agentes/` | Día 2. Automatización y Agentes de IA | Se publica el día de la sesión |
+| [`dia2-agentes/`](dia2-agentes/) | Día 2. Automatización y Agentes de IA | Diapositivas, prompts y archivos de práctica |
 
 Cada carpeta tiene su propio README con el detalle de sus archivos.
 
