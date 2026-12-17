@@ -1,52 +1,51 @@
 # Claude IA y Agentes de IA
 
-Material del curso para el equipo de Sygno.
+¡Bienvenidas y bienvenidos! Preparé este espacio para que el equipo de Sygno tenga a mano el material de nuestras sesiones y pueda volver a los ejercicios con calma, probar sus propias ideas y llevarse lo aprendido a su trabajo diario.
 
-| Dato | Detalle |
+No hace falta recordar cada paso de memoria: en cada carpeta encontrarás las diapositivas, los prompts y los archivos necesarios para practicar.
+
+| | |
 |---|---|
-| Autor e instructor | Ing. Jesús A. Chávez Becerra ([LinkedIn](https://www.linkedin.com/in/jeschb7/)) |
-| Organiza | Formativa S.A.C. |
-| Cliente | Sygno, Monterrey, Nuevo León |
-| Formato | Dos webinars en vivo |
-| Versión | 1.0, diciembre de 2026 |
+| **Instructor** | Ing. Jesús A. Chávez Becerra ([LinkedIn](https://www.linkedin.com/in/jeschb7/)) |
+| **Organiza** | Formativa S.A.C. |
+| **Cliente** | Sygno, Monterrey, Nuevo León |
+| **Formato** | Tres webinars en vivo |
+| **Día 3** | 17 de diciembre de 2026 |
 
-## 1. Propósito
+## Nuestro recorrido
 
-En este repositorio dejo el material de los dos webinars que imparto para el equipo de Sygno. La idea es que cada participante pueda repetir en su computadora las demostraciones de la sesión, a su ritmo y con los mismos archivos que usé en vivo.
-
-## 2. Contenido
-
-| Carpeta | Sesión | Qué contiene |
+| Sesión | Qué vamos a practicar | Material |
 |---|---|---|
-| [`dia1-claude/`](dia1-claude/) | Día 1. Claude IA para el trabajo diario | Diapositivas, prompts y archivos de práctica |
-| [`dia2-agentes/`](dia2-agentes/) | Día 2. Automatización y Agentes de IA | Diapositivas, prompts y archivos de práctica |
+| **Día 1. Claude IA para el trabajo diario** | Usamos Claude para trabajar con reuniones, documentos, propuestas e informes. | [Ir al día 1](dia1-claude/) |
+| **Día 2. Automatización y Agentes de IA** | Pasamos del chat a un agente que trabaja con los archivos de una mesa de ayuda. | [Ir al día 2](dia2-agentes/) |
+| **Día 3. Equipos de agentes** | Organizamos varios agentes con distintas funciones para atender un conjunto de tickets. | [Ir al día 3](dia3-IAagéntica/) |
 
-Cada carpeta tiene su propio README con el detalle de sus archivos.
+Cada carpeta tiene un README con los detalles y las instrucciones de su sesión.
 
-## 3. Qué necesitas
+## Antes de empezar
 
-- Una cuenta de Claude en [claude.ai](https://claude.ai). Algunas funciones, como crear archivos de Excel y Word o trabajar con proyectos, dependen del plan; revisa las condiciones vigentes en [support.claude.com](https://support.claude.com).
-- Un navegador actualizado (Edge o Chrome) para ver las diapositivas.
-- Excel y Word para abrir los archivos que genera Claude.
+- Necesitas una cuenta de Claude en [claude.ai](https://claude.ai) y un navegador actualizado para ver las diapositivas.
+- Algunas funciones, como crear archivos de Excel y Word o trabajar con proyectos, dependen del plan. Consulta las condiciones vigentes en [support.claude.com](https://support.claude.com).
+- Para los ejercicios con Claude Code de los días 2 y 3 necesitas la aplicación de escritorio y un plan de pago. El README del día 2 también explica una alternativa con un proyecto de chat.
+- Ten a mano Excel y Word para abrir y revisar los archivos que generes.
 
-## 4. Cómo usar el material
+## Cómo aprovechar el material
 
-1. Abre las diapositivas (`dia1-claude/slides-dia1.html`) en el navegador. Avanzas con las flechas del teclado; la tecla F pone la pantalla completa.
-2. Abre la carpeta `dia1-claude/prompts/`. Cada prompt está en su propio archivo .txt, numerado en el orden de la sesión (`01_Ejercicio-1.1-A_…`, `02_Ejercicio-1.1-B_…`), así que basta con abrir el que toca, copiar todo y pegarlo en Claude.
-3. Cuando un prompt lo pida, usa el archivo correspondiente de `dia1-claude/archivos-demo/`.
+1. Entra a la carpeta de la sesión que quieras repasar y abre su README.
+2. Abre las diapositivas HTML en tu navegador y sigue los prompts en orden.
+3. Usa los archivos de práctica que indique cada ejercicio. En los días 2 y 3, sigue las instrucciones de cada carpeta para trabajar sobre una copia del proyecto.
+4. Revisa los resultados, compáralos con los documentos originales y ajusta lo que haga falta.
 
-## 5. Sobre el caso
+## Un caso para practicar con tranquilidad
 
-Todas las demostraciones giran alrededor de Manufacturas del Norte S.A. de C.V. La empresa es ficticia, igual que sus personas, cifras, documentos y correos. Lo que sí es real es el tipo de trabajo: leer un RFP, ordenar lo que se dijo en una reunión, responder una licitación o entregar un informe de servicio. Lo armé así para que el ejercicio se parezca a una semana normal de consultoría de TI.
+Las demostraciones giran alrededor de Manufacturas del Norte S.A. de C.V. La empresa, las personas, las cifras, los documentos y los correos son ficticios. Las situaciones, en cambio, se parecen al trabajo real: preparar una propuesta, ordenar información o atender una mesa de ayuda.
 
-## 6. Uso responsable
+## Un recordatorio importante
 
-Son las tres reglas que aplico en mi propio trabajo:
-
-1. Si un documento sale de la empresa, alguien lo revisa antes. Si sirve para decidir algo, se verifica la fuente.
-2. No subas datos de clientes ni información confidencial a cuentas que tu empresa no haya autorizado.
-3. Todo archivo generado con IA se abre y se revisa antes de compartirlo.
+- Revisa los documentos antes de compartirlos y verifica las fuentes si los usarás para tomar decisiones.
+- No subas datos de clientes ni información confidencial a cuentas que tu empresa no haya autorizado.
+- Abre y revisa cada archivo generado con IA antes de enviarlo.
 
 ---
 
-Ing. Jesús A. Chávez Becerra. Diciembre de 2026.
+Ing. Jesús A. Chávez Becerra · Diciembre de 2026

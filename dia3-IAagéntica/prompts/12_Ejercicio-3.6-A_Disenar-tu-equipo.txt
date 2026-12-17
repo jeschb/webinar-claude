@@ -1,0 +1,5 @@
+Quiero automatizar esta tarea de mi trabajo: [describe la tarea, qué recibes y qué entregas].
+
+Usa solo lo que te cuento. Si te falta información, hazme preguntas antes de proponer nada; no inventes datos ni herramientas.
+
+Dime si conviene un solo agente o un equipo y por qué. Si conviene un equipo, propón una tabla con: agente, qué hace, qué archivos puede leer, qué puede escribir y quién revisa su trabajo. Señala qué decisión debe quedarse en una persona. No crees archivos todavía.

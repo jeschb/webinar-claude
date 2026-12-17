@@ -1,0 +1,3 @@
+Lanza a la vez, en paralelo, tres agentes clasificador, uno por zona: uno para tickets/tickets-apodaca.csv, otro para tickets/tickets-santa-catarina.csv y otro para tickets/tickets-remoto.csv.
+
+Cuando terminen los tres, muéstrame solo una tabla con una fila por zona: cuántos tickets quedaron en P1, P2, P3, P4 y fuera de alcance, y las alertas que reportó cada agente (indica el número de ticket de cada alerta). Usa únicamente lo que devolvieron los agentes: no lo compares con ninguna clasificación hecha antes en esta sesión.

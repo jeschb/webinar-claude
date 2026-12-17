@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/tickets/**)",
+      "Edit(/documentos/**)",
+      "Edit(/CLAUDE.md)"
+    ]
+  }
+}

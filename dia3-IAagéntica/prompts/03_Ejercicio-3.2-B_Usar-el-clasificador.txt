@@ -1,0 +1,1 @@
+Usa el agente clasificador con el archivo tickets/tickets-apodaca.csv (la zona Apodaca). Al terminar dime qué archivo creaste.

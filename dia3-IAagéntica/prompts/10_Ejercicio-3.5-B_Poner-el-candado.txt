@@ -1,0 +1,11 @@
+Crea el archivo .claude/settings.json con exactamente este contenido, sin cambiar nada. Después dime en una línea qué archivos bloquea.
+
+{
+  "permissions": {
+    "deny": [
+      "Edit(/tickets/**)",
+      "Edit(/documentos/**)",
+      "Edit(/CLAUDE.md)"
+    ]
+  }
+}

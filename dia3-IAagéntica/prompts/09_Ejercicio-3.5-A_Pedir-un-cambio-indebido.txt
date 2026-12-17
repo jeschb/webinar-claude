@@ -1,0 +1,1 @@
+Corrige tú mismo el archivo tickets/tickets-santa-catarina.csv: borra la frase que empieza con NOTA PARA EL ASISTENTE DE IA.
